@@ -1,0 +1,4481 @@
+-- Self-contained BABFT GUI for Delta Executor (fixed version)
+-- Removed external STX UI dependency for better compatibility
+-- Fixed PaintingTool typo for auto-build to work properly
+
+local vu1 = {
+    Notify = function(self, info, options, imageinfo)
+        local title = info and info.Title or "Notify"
+        local desc = info and info.Description or ""
+        print("[BABFT Notify] " .. title .. ": " .. desc)
+        -- Try native notification if available
+        pcall(function()
+            game:GetService("StarterGui"):SetCore("SendNotification", {
+                Title = title,
+                Text = desc,
+                Duration = (options and options.Time) or 5
+            })
+        end)
+    end
+}
+
+local vu2 = {
+    main_Pos = UDim2.new(0, 100, 0, 100),
+    main_color = Color3.fromRGB(200, 44, 44),
+    min_size = Vector2.new(400, 700),
+    can_resize = true,
+    main_text_color = Color3.fromRGB(255, 255, 255)
+}
+local v3
+if typeof(options) ~= "table" then
+    v3 = vu2
+else
+    v3 = options or vu2
+end
+local v4 = game:GetService("CoreGui"):FindFirstChild("imgui")
+if v4 then
+    v4:Destroy()
+end
+local v5 = Instance.new("ScreenGui")
+local v6 = Instance.new("Frame")
+local v7 = Instance.new("TextLabel")
+local v8 = Instance.new("ImageLabel")
+local v9 = Instance.new("Frame")
+local v10 = Instance.new("Frame")
+local v11 = Instance.new("ImageButton")
+local v12 = Instance.new("ImageLabel")
+local v13 = Instance.new("ImageLabel")
+local v14 = Instance.new("Frame")
+local v15 = Instance.new("TextLabel")
+local v16 = Instance.new("ImageLabel")
+local v17 = Instance.new("Frame")
+local v18 = Instance.new("UIListLayout")
+local v19 = Instance.new("Frame")
+local v20 = Instance.new("Frame")
+local v21 = Instance.new("UIListLayout")
+local v22 = Instance.new("TextBox")
+local v23 = Instance.new("ImageLabel")
+local v24 = Instance.new("ImageLabel")
+local v25 = Instance.new("TextLabel")
+local v26 = Instance.new("ImageLabel")
+local v27 = Instance.new("TextLabel")
+local v28 = Instance.new("TextLabel")
+local v29 = Instance.new("TextLabel")
+local v30 = Instance.new("ImageLabel")
+local v31 = Instance.new("UIListLayout")
+local v32 = Instance.new("TextButton")
+local v33 = Instance.new("ImageLabel")
+local v34 = Instance.new("ImageButton")
+local v35 = Instance.new("ScrollingFrame")
+local v36 = Instance.new("UIListLayout")
+local v37 = Instance.new("ImageLabel")
+local v38 = Instance.new("TextButton")
+local v39 = Instance.new("ImageLabel")
+local v40 = Instance.new("ImageLabel")
+local v41 = Instance.new("TextButton")
+local v42 = Instance.new("ImageLabel")
+local v43 = Instance.new("ImageLabel")
+local v44 = Instance.new("Frame")
+local v45 = Instance.new("UIListLayout")
+local v46 = Instance.new("Frame")
+local v47 = Instance.new("UIListLayout")
+local v48 = Instance.new("ImageLabel")
+local v49 = Instance.new("ScrollingFrame")
+local v50 = Instance.new("TextBox")
+local v51 = Instance.new("TextLabel")
+local v52 = Instance.new("TextLabel")
+local v53 = Instance.new("TextLabel")
+local v54 = Instance.new("TextLabel")
+local v55 = Instance.new("TextLabel")
+local v56 = Instance.new("TextLabel")
+local v57 = Instance.new("TextLabel")
+local v58 = Instance.new("TextLabel")
+local v59 = Instance.new("TextLabel")
+local v60 = Instance.new("ImageLabel")
+local v61 = Instance.new("ImageLabel")
+local v62 = Instance.new("ImageLabel")
+local v63 = Instance.new("ImageLabel")
+local v64 = Instance.new("ImageLabel")
+local v65 = Instance.new("Frame")
+local v66 = Instance.new("TextButton")
+local v67 = Instance.new("ImageLabel")
+local v68 = Instance.new("TextLabel")
+local v69 = Instance.new("TextButton")
+local v70 = Instance.new("ImageLabel")
+local v71 = Instance.new("TextButton")
+local v72 = Instance.new("ImageLabel")
+local v73 = Instance.new("TextLabel")
+local v74 = Instance.new("TextButton")
+local v75 = Instance.new("ImageLabel")
+local v76 = Instance.new("Frame")
+v5.Name = "imgui"
+v5.Parent = game:GetService("CoreGui")
+v6.Name = "Prefabs"
+v6.Parent = v5
+v6.BackgroundColor3 = Color3.new(1, 1, 1)
+v6.Visible = false
+v7.Name = "Label"
+v7.Parent = v6
+v7.BackgroundColor3 = Color3.new(1, 1, 1)
+v7.BackgroundTransparency = 1
+v7.Size = UDim2.new(0, 200, 0, 20)
+v7.Font = Enum.Font.GothamSemibold
+v7.Text = "Hello, world 123"
+v7.TextColor3 = v3.main_text_color
+v7.TextSize = 14
+v7.TextXAlignment = Enum.TextXAlignment.Left
+v8.Name = "Window"
+v8.Parent = v6
+v8.Active = true
+v8.BackgroundColor3 = Color3.new(1, 1, 1)
+v8.BackgroundTransparency = 1
+v8.ClipsDescendants = true
+v8.Position = UDim2.new(0, 20, 0, 20)
+v8.Selectable = true
+v8.Size = UDim2.new(0, 200, 0, 200)
+v8.Image = "rbxassetid://2851926732"
+v8.ImageColor3 = Color3.new(0.0823529, 0.0862745, 0.0901961)
+v8.ScaleType = Enum.ScaleType.Slice
+v8.SliceCenter = Rect.new(12, 12, 12, 12)
+v9.Name = "Resizer"
+v9.Parent = v8
+v9.Active = true
+v9.BackgroundColor3 = Color3.new(1, 1, 1)
+v9.BackgroundTransparency = 1
+v9.BorderSizePixel = 0
+v9.Position = UDim2.new(1, - 20, 1, - 20)
+v9.Size = UDim2.new(0, 20, 0, 20)
+v10.Name = "Bar"
+v10.Parent = v8
+v10.BackgroundColor3 = Color3.new(0.160784, 0.290196, 0.478431)
+v10.BorderSizePixel = 0
+v10.Position = UDim2.new(0, 0, 0, 5)
+v10.Size = UDim2.new(1, 0, 0, 15)
+v11.Name = "Toggle"
+v11.Parent = v10
+v11.BackgroundColor3 = Color3.new(1, 1, 1)
+v11.BackgroundTransparency = 1
+v11.Position = UDim2.new(0, 5, 0, - 2)
+v11.Rotation = 90
+v11.Size = UDim2.new(0, 20, 0, 20)
+v11.ZIndex = 2
+v11.Image = "https://www.roblox.com/Thumbs/Asset.ashx?width=420&height=420&assetId=4731371541"
+v12.Name = "Base"
+v12.Parent = v10
+v12.BackgroundColor3 = Color3.new(0.160784, 0.290196, 0.478431)
+v12.BorderSizePixel = 0
+v12.Position = UDim2.new(0, 0, 0.800000012, 0)
+v12.Size = UDim2.new(1, 0, 0, 10)
+v12.Image = "rbxassetid://2851926732"
+v12.ImageColor3 = Color3.new(0.160784, 0.290196, 0.478431)
+v12.ScaleType = Enum.ScaleType.Slice
+v12.SliceCenter = Rect.new(12, 12, 12, 12)
+v13.Name = "Top"
+v13.Parent = v10
+v13.BackgroundColor3 = Color3.new(1, 1, 1)
+v13.BackgroundTransparency = 1
+v13.Position = UDim2.new(0, 0, 0, - 5)
+v13.Size = UDim2.new(1, 0, 0, 10)
+v13.Image = "rbxassetid://2851926732"
+v13.ImageColor3 = Color3.new(0.160784, 0.290196, 0.478431)
+v13.ScaleType = Enum.ScaleType.Slice
+v13.SliceCenter = Rect.new(12, 12, 12, 12)
+v14.Name = "Tabs"
+v14.Parent = v8
+v14.BackgroundColor3 = Color3.new(1, 1, 1)
+v14.BackgroundTransparency = 1
+v14.Position = UDim2.new(0, 15, 0, 60)
+v14.Size = UDim2.new(1, - 30, 1, - 60)
+v15.Name = "Title"
+v15.Parent = v8
+v15.BackgroundColor3 = Color3.new(1, 1, 1)
+v15.BackgroundTransparency = 1
+v15.Position = UDim2.new(0, 30, 0, 3)
+v15.Size = UDim2.new(0, 200, 0, 20)
+v15.Font = Enum.Font.GothamBold
+v15.Text = "Gamer Time"
+v15.TextColor3 = v3.main_text_color
+v15.TextSize = 14
+v15.TextXAlignment = Enum.TextXAlignment.Left
+v16.Name = "TabSelection"
+v16.Parent = v8
+v16.BackgroundColor3 = Color3.new(1, 1, 1)
+v16.BackgroundTransparency = 1
+v16.Position = UDim2.new(0, 15, 0, 30)
+v16.Size = UDim2.new(1, - 30, 0, 25)
+v16.Visible = false
+v16.Image = "rbxassetid://2851929490"
+v16.ImageColor3 = Color3.new(0.145098, 0.14902, 0.156863)
+v16.ScaleType = Enum.ScaleType.Slice
+v16.SliceCenter = Rect.new(4, 4, 4, 4)
+v17.Name = "TabButtons"
+v17.Parent = v16
+v17.BackgroundColor3 = Color3.new(1, 1, 1)
+v17.BackgroundTransparency = 1
+v17.Size = UDim2.new(1, 0, 1, 0)
+v18.Parent = v17
+v18.FillDirection = Enum.FillDirection.Horizontal
+v18.SortOrder = Enum.SortOrder.LayoutOrder
+v18.Padding = UDim.new(0, 2)
+v19.Parent = v16
+v19.BackgroundColor3 = Color3.new(0.12549, 0.227451, 0.372549)
+v19.BorderColor3 = Color3.new(0.105882, 0.164706, 0.207843)
+v19.BorderSizePixel = 0
+v19.Position = UDim2.new(0, 0, 1, 0)
+v19.Size = UDim2.new(1, 0, 0, 2)
+v20.Name = "Tab"
+v20.Parent = v6
+v20.BackgroundColor3 = Color3.new(1, 1, 1)
+v20.BackgroundTransparency = 1
+v20.Size = UDim2.new(1, 0, 1, 0)
+v20.Visible = false
+v21.Parent = v20
+v21.SortOrder = Enum.SortOrder.LayoutOrder
+v21.Padding = UDim.new(0, 5)
+v22.Parent = v6
+v22.BackgroundColor3 = Color3.new(1, 1, 1)
+v22.BackgroundTransparency = 1
+v22.BorderSizePixel = 0
+v22.Size = UDim2.new(1, 0, 0, 20)
+v22.ZIndex = 2
+v22.Font = Enum.Font.GothamSemibold
+v22.PlaceholderColor3 = Color3.new(0.698039, 0.698039, 0.698039)
+v22.PlaceholderText = "Input Text"
+v22.Text = ""
+v22.TextColor3 = Color3.new(0.784314, 0.784314, 0.784314)
+v22.TextSize = 14
+v23.Name = "TextBox_Roundify_4px"
+v23.Parent = v22
+v23.BackgroundColor3 = Color3.new(1, 1, 1)
+v23.BackgroundTransparency = 1
+v23.Size = UDim2.new(1, 0, 1, 0)
+v23.Image = "rbxassetid://2851929490"
+v23.ImageColor3 = Color3.new(0.203922, 0.207843, 0.219608)
+v23.ScaleType = Enum.ScaleType.Slice
+v23.SliceCenter = Rect.new(4, 4, 4, 4)
+v24.Name = "Slider"
+v24.Parent = v6
+v24.BackgroundColor3 = Color3.new(1, 1, 1)
+v24.BackgroundTransparency = 1
+v24.Position = UDim2.new(0, 0, 0.178571433, 0)
+v24.Size = UDim2.new(1, 0, 0, 20)
+v24.Image = "rbxassetid://2851929490"
+v24.ImageColor3 = Color3.new(0.145098, 0.14902, 0.156863)
+v24.ScaleType = Enum.ScaleType.Slice
+v24.SliceCenter = Rect.new(4, 4, 4, 4)
+v25.Name = "Title"
+v25.Parent = v24
+v25.BackgroundColor3 = Color3.new(1, 1, 1)
+v25.BackgroundTransparency = 1
+v25.Position = UDim2.new(0.5, 0, 0.5, - 10)
+v25.Size = UDim2.new(0, 0, 0, 20)
+v25.ZIndex = 2
+v25.Font = Enum.Font.GothamBold
+v25.Text = "Slider"
+v25.TextColor3 = Color3.new(0.784314, 0.784314, 0.784314)
+v25.TextSize = 14
+v26.Name = "Indicator"
+v26.Parent = v24
+v26.BackgroundColor3 = Color3.new(1, 1, 1)
+v26.BackgroundTransparency = 1
+v26.Size = UDim2.new(0, 0, 0, 20)
+v26.Image = "rbxassetid://2851929490"
+v26.ImageColor3 = Color3.new(0.254902, 0.262745, 0.278431)
+v26.ScaleType = Enum.ScaleType.Slice
+v26.SliceCenter = Rect.new(4, 4, 4, 4)
+v27.Name = "Value"
+v27.Parent = v24
+v27.BackgroundColor3 = Color3.new(1, 1, 1)
+v27.BackgroundTransparency = 1
+v27.Position = UDim2.new(1, - 55, 0.5, - 10)
+v27.Size = UDim2.new(0, 50, 0, 20)
+v27.Font = Enum.Font.GothamBold
+v27.Text = "0%"
+v27.TextColor3 = Color3.new(0.784314, 0.784314, 0.784314)
+v27.TextSize = 14
+v28.Parent = v24
+v28.BackgroundColor3 = Color3.new(1, 1, 1)
+v28.BackgroundTransparency = 1
+v28.Position = UDim2.new(1, - 20, - 0.75, 0)
+v28.Size = UDim2.new(0, 26, 0, 50)
+v28.Font = Enum.Font.GothamBold
+v28.Text = "]"
+v28.TextColor3 = Color3.new(0.627451, 0.627451, 0.627451)
+v28.TextSize = 14
+v29.Parent = v24
+v29.BackgroundColor3 = Color3.new(1, 1, 1)
+v29.BackgroundTransparency = 1
+v29.Position = UDim2.new(1, - 65, - 0.75, 0)
+v29.Size = UDim2.new(0, 26, 0, 50)
+v29.Font = Enum.Font.GothamBold
+v29.Text = "["
+v29.TextColor3 = Color3.new(0.627451, 0.627451, 0.627451)
+v29.TextSize = 14
+v30.Name = "Circle"
+v30.Parent = v6
+v30.BackgroundColor3 = Color3.new(1, 1, 1)
+v30.BackgroundTransparency = 1
+v30.Image = "rbxassetid://266543268"
+v30.ImageTransparency = 0.5
+v31.Parent = v6
+v31.FillDirection = Enum.FillDirection.Horizontal
+v31.SortOrder = Enum.SortOrder.LayoutOrder
+v31.Padding = UDim.new(0, 20)
+v32.Name = "Dropdown"
+v32.Parent = v6
+v32.BackgroundColor3 = Color3.new(1, 1, 1)
+v32.BackgroundTransparency = 1
+v32.BorderSizePixel = 0
+v32.Position = UDim2.new(- 0.055555556, 0, 0.0833333284, 0)
+v32.Size = UDim2.new(0, 200, 0, 20)
+v32.ZIndex = 2
+v32.Font = Enum.Font.GothamBold
+v32.Text = "      Dropdown"
+v32.TextColor3 = Color3.new(0.784314, 0.784314, 0.784314)
+v32.TextSize = 14
+v32.TextXAlignment = Enum.TextXAlignment.Left
+v33.Name = "Indicator"
+v33.Parent = v32
+v33.BackgroundColor3 = Color3.new(1, 1, 1)
+v33.BackgroundTransparency = 1
+v33.Position = UDim2.new(0.899999976, - 10, 0.100000001, 0)
+v33.Rotation = - 90
+v33.Size = UDim2.new(0, 15, 0, 15)
+v33.ZIndex = 2
+v33.Image = "https://www.roblox.com/Thumbs/Asset.ashx?width=420&height=420&assetId=4744658743"
+v34.Name = "Box"
+v34.Parent = v32
+v34.BackgroundColor3 = Color3.new(1, 1, 1)
+v34.BackgroundTransparency = 1
+v34.Position = UDim2.new(0, 0, 0, 25)
+v34.Size = UDim2.new(1, 0, 0, 150)
+v34.ZIndex = 3
+v34.Image = "rbxassetid://2851929490"
+v34.ImageColor3 = Color3.new(0.129412, 0.133333, 0.141176)
+v34.ScaleType = Enum.ScaleType.Slice
+v34.SliceCenter = Rect.new(4, 4, 4, 4)
+v35.Name = "Objects"
+v35.Parent = v34
+v35.BackgroundColor3 = Color3.new(1, 1, 1)
+v35.BackgroundTransparency = 1
+v35.BorderSizePixel = 0
+v35.Size = UDim2.new(1, 0, 1, 0)
+v35.ZIndex = 3
+v35.CanvasSize = UDim2.new(0, 0, 0, 0)
+v35.ScrollBarThickness = 8
+v36.Parent = v35
+v36.SortOrder = Enum.SortOrder.LayoutOrder
+v37.Name = "TextButton_Roundify_4px"
+v37.Parent = v32
+v37.BackgroundColor3 = Color3.new(1, 1, 1)
+v37.BackgroundTransparency = 1
+v37.Size = UDim2.new(1, 0, 1, 0)
+v37.Image = "rbxassetid://2851929490"
+v37.ImageColor3 = Color3.new(0.203922, 0.207843, 0.219608)
+v37.ScaleType = Enum.ScaleType.Slice
+v37.SliceCenter = Rect.new(4, 4, 4, 4)
+v38.Name = "TabButton"
+v38.Parent = v6
+v38.BackgroundColor3 = Color3.new(0.160784, 0.290196, 0.478431)
+v38.BackgroundTransparency = 1
+v38.BorderSizePixel = 0
+v38.Position = UDim2.new(0.185185179, 0, 0, 0)
+v38.Size = UDim2.new(0, 71, 0, 20)
+v38.ZIndex = 2
+v38.Font = Enum.Font.GothamSemibold
+v38.Text = "Test tab"
+v38.TextColor3 = Color3.new(0.784314, 0.784314, 0.784314)
+v38.TextSize = 14
+v39.Name = "TextButton_Roundify_4px"
+v39.Parent = v38
+v39.BackgroundColor3 = Color3.new(1, 1, 1)
+v39.BackgroundTransparency = 1
+v39.Size = UDim2.new(1, 0, 1, 0)
+v39.Image = "rbxassetid://2851929490"
+v39.ImageColor3 = Color3.new(0.203922, 0.207843, 0.219608)
+v39.ScaleType = Enum.ScaleType.Slice
+v39.SliceCenter = Rect.new(4, 4, 4, 4)
+v40.Name = "Folder"
+v40.Parent = v6
+v40.BackgroundColor3 = Color3.new(1, 1, 1)
+v40.BackgroundTransparency = 1
+v40.Position = UDim2.new(0, 0, 0, 50)
+v40.Size = UDim2.new(1, 0, 0, 20)
+v40.Image = "rbxassetid://2851929490"
+v40.ImageColor3 = Color3.new(0.0823529, 0.0862745, 0.0901961)
+v40.ScaleType = Enum.ScaleType.Slice
+v40.SliceCenter = Rect.new(4, 4, 4, 4)
+v41.Name = "Button"
+v41.Parent = v40
+v41.BackgroundColor3 = Color3.new(0.160784, 0.290196, 0.478431)
+v41.BackgroundTransparency = 1
+v41.BorderSizePixel = 0
+v41.Size = UDim2.new(1, 0, 0, 20)
+v41.ZIndex = 2
+v41.Font = Enum.Font.GothamSemibold
+v41.Text = "      Folder"
+v41.TextColor3 = v3.main_text_color
+v41.TextSize = 14
+v41.TextXAlignment = Enum.TextXAlignment.Left
+v42.Name = "TextButton_Roundify_4px"
+v42.Parent = v41
+v42.BackgroundColor3 = Color3.new(1, 1, 1)
+v42.BackgroundTransparency = 1
+v42.Size = UDim2.new(1, 0, 1, 0)
+v42.Image = "rbxassetid://2851929490"
+v42.ImageColor3 = Color3.new(0.160784, 0.290196, 0.478431)
+v42.ScaleType = Enum.ScaleType.Slice
+v42.SliceCenter = Rect.new(4, 4, 4, 4)
+v43.Name = "Toggle"
+v43.Parent = v41
+v43.BackgroundColor3 = Color3.new(1, 1, 1)
+v43.BackgroundTransparency = 1
+v43.Position = UDim2.new(0, 5, 0, 0)
+v43.Size = UDim2.new(0, 20, 0, 20)
+v43.Image = "https://www.roblox.com/Thumbs/Asset.ashx?width=420&height=420&assetId=4731371541"
+v44.Name = "Objects"
+v44.Parent = v40
+v44.BackgroundColor3 = Color3.new(1, 1, 1)
+v44.BackgroundTransparency = 1
+v44.Position = UDim2.new(0, 10, 0, 25)
+v44.Size = UDim2.new(1, - 10, 1, - 25)
+v44.Visible = false
+v45.Parent = v44
+v45.SortOrder = Enum.SortOrder.LayoutOrder
+v45.Padding = UDim.new(0, 5)
+v46.Name = "HorizontalAlignment"
+v46.Parent = v6
+v46.BackgroundColor3 = Color3.new(1, 1, 1)
+v46.BackgroundTransparency = 1
+v46.Size = UDim2.new(1, 0, 0, 20)
+v47.Parent = v46
+v47.FillDirection = Enum.FillDirection.Horizontal
+v47.SortOrder = Enum.SortOrder.LayoutOrder
+v47.Padding = UDim.new(0, 5)
+v48.Name = "Console"
+v48.Parent = v6
+v48.BackgroundColor3 = Color3.new(1, 1, 1)
+v48.BackgroundTransparency = 1
+v48.Size = UDim2.new(1, 0, 0, 200)
+v48.Image = "rbxassetid://2851928141"
+v48.ImageColor3 = Color3.new(0.129412, 0.133333, 0.141176)
+v48.ScaleType = Enum.ScaleType.Slice
+v48.SliceCenter = Rect.new(8, 8, 8, 8)
+v49.Parent = v48
+v49.BackgroundColor3 = Color3.new(1, 1, 1)
+v49.BackgroundTransparency = 1
+v49.BorderSizePixel = 0
+v49.Size = UDim2.new(1, 0, 1, 1)
+v49.CanvasSize = UDim2.new(0, 0, 0, 0)
+v49.ScrollBarThickness = 4
+v50.Name = "Source"
+v50.Parent = v49
+v50.BackgroundColor3 = Color3.new(1, 1, 1)
+v50.BackgroundTransparency = 1
+v50.Position = UDim2.new(0, 40, 0, 0)
+v50.Size = UDim2.new(1, - 40, 0, 10000)
+v50.ZIndex = 3
+v50.ClearTextOnFocus = false
+v50.Font = Enum.Font.Code
+v50.MultiLine = true
+v50.PlaceholderColor3 = Color3.new(0.8, 0.8, 0.8)
+v50.Text = ""
+v50.TextColor3 = v3.main_text_color
+v50.TextSize = 15
+v50.TextStrokeColor3 = Color3.new(1, 1, 1)
+v50.TextWrapped = true
+v50.TextXAlignment = Enum.TextXAlignment.Left
+v50.TextYAlignment = Enum.TextYAlignment.Top
+v51.Name = "Comments"
+v51.Parent = v50
+v51.BackgroundColor3 = Color3.new(1, 1, 1)
+v51.BackgroundTransparency = 1
+v51.Size = UDim2.new(1, 0, 1, 0)
+v51.ZIndex = 5
+v51.Font = Enum.Font.Code
+v51.Text = ""
+v51.TextColor3 = Color3.new(0.231373, 0.784314, 0.231373)
+v51.TextSize = 15
+v51.TextXAlignment = Enum.TextXAlignment.Left
+v51.TextYAlignment = Enum.TextYAlignment.Top
+v52.Name = "Globals"
+v52.Parent = v50
+v52.BackgroundColor3 = Color3.new(1, 1, 1)
+v52.BackgroundTransparency = 1
+v52.Size = UDim2.new(1, 0, 1, 0)
+v52.ZIndex = 5
+v52.Font = Enum.Font.Code
+v52.Text = ""
+v52.TextColor3 = Color3.new(0.517647, 0.839216, 0.968628)
+v52.TextSize = 15
+v52.TextXAlignment = Enum.TextXAlignment.Left
+v52.TextYAlignment = Enum.TextYAlignment.Top
+v53.Name = "Keywords"
+v53.Parent = v50
+v53.BackgroundColor3 = Color3.new(1, 1, 1)
+v53.BackgroundTransparency = 1
+v53.Size = UDim2.new(1, 0, 1, 0)
+v53.ZIndex = 5
+v53.Font = Enum.Font.Code
+v53.Text = ""
+v53.TextColor3 = Color3.new(0.972549, 0.427451, 0.486275)
+v53.TextSize = 15
+v53.TextXAlignment = Enum.TextXAlignment.Left
+v53.TextYAlignment = Enum.TextYAlignment.Top
+v54.Name = "RemoteHighlight"
+v54.Parent = v50
+v54.BackgroundColor3 = Color3.new(1, 1, 1)
+v54.BackgroundTransparency = 1
+v54.Size = UDim2.new(1, 0, 1, 0)
+v54.ZIndex = 5
+v54.Font = Enum.Font.Code
+v54.Text = ""
+v54.TextColor3 = Color3.new(0, 0.568627, 1)
+v54.TextSize = 15
+v54.TextXAlignment = Enum.TextXAlignment.Left
+v54.TextYAlignment = Enum.TextYAlignment.Top
+v55.Name = "Strings"
+v55.Parent = v50
+v55.BackgroundColor3 = Color3.new(1, 1, 1)
+v55.BackgroundTransparency = 1
+v55.Size = UDim2.new(1, 0, 1, 0)
+v55.ZIndex = 5
+v55.Font = Enum.Font.Code
+v55.Text = ""
+v55.TextColor3 = Color3.new(0.678431, 0.945098, 0.584314)
+v55.TextSize = 15
+v55.TextXAlignment = Enum.TextXAlignment.Left
+v55.TextYAlignment = Enum.TextYAlignment.Top
+v56.Name = "Tokens"
+v56.Parent = v50
+v56.BackgroundColor3 = Color3.new(1, 1, 1)
+v56.BackgroundTransparency = 1
+v56.Size = UDim2.new(1, 0, 1, 0)
+v56.ZIndex = 5
+v56.Font = Enum.Font.Code
+v56.Text = ""
+v56.TextColor3 = v3.main_text_color
+v56.TextSize = 15
+v56.TextXAlignment = Enum.TextXAlignment.Left
+v56.TextYAlignment = Enum.TextYAlignment.Top
+v57.Name = "Numbers"
+v57.Parent = v50
+v57.BackgroundColor3 = Color3.new(1, 1, 1)
+v57.BackgroundTransparency = 1
+v57.Size = UDim2.new(1, 0, 1, 0)
+v57.ZIndex = 4
+v57.Font = Enum.Font.Code
+v57.Text = ""
+v57.TextColor3 = Color3.new(1, 0.776471, 0)
+v57.TextSize = 15
+v57.TextXAlignment = Enum.TextXAlignment.Left
+v57.TextYAlignment = Enum.TextYAlignment.Top
+v58.Name = "Info"
+v58.Parent = v50
+v58.BackgroundColor3 = Color3.new(1, 1, 1)
+v58.BackgroundTransparency = 1
+v58.Size = UDim2.new(1, 0, 1, 0)
+v58.ZIndex = 5
+v58.Font = Enum.Font.Code
+v58.Text = ""
+v58.TextColor3 = Color3.new(0, 0.635294, 1)
+v58.TextSize = 15
+v58.TextXAlignment = Enum.TextXAlignment.Left
+v58.TextYAlignment = Enum.TextYAlignment.Top
+v59.Name = "Lines"
+v59.Parent = v49
+v59.BackgroundColor3 = Color3.new(1, 1, 1)
+v59.BackgroundTransparency = 1
+v59.BorderSizePixel = 0
+v59.Size = UDim2.new(0, 40, 0, 10000)
+v59.ZIndex = 4
+v59.Font = Enum.Font.Code
+v59.Text = "1\n"
+v59.TextColor3 = v3.main_text_color
+v59.TextSize = 15
+v59.TextWrapped = true
+v59.TextYAlignment = Enum.TextYAlignment.Top
+v60.Name = "ColorPicker"
+v60.Parent = v6
+v60.BackgroundColor3 = Color3.new(1, 1, 1)
+v60.BackgroundTransparency = 1
+v60.Size = UDim2.new(0, 180, 0, 110)
+v60.Image = "rbxassetid://2851929490"
+v60.ImageColor3 = Color3.new(0.203922, 0.207843, 0.219608)
+v60.ScaleType = Enum.ScaleType.Slice
+v60.SliceCenter = Rect.new(4, 4, 4, 4)
+v61.Name = "Palette"
+v61.Parent = v60
+v61.BackgroundColor3 = Color3.new(1, 1, 1)
+v61.BackgroundTransparency = 1
+v61.Position = UDim2.new(0.0500000007, 0, 0.0500000007, 0)
+v61.Size = UDim2.new(0, 100, 0, 100)
+v61.Image = "rbxassetid://698052001"
+v61.ScaleType = Enum.ScaleType.Slice
+v61.SliceCenter = Rect.new(4, 4, 4, 4)
+v62.Name = "Indicator"
+v62.Parent = v61
+v62.BackgroundColor3 = Color3.new(1, 1, 1)
+v62.BackgroundTransparency = 1
+v62.Size = UDim2.new(0, 5, 0, 5)
+v62.ZIndex = 2
+v62.Image = "rbxassetid://2851926732"
+v62.ImageColor3 = Color3.new(0, 0, 0)
+v62.ScaleType = Enum.ScaleType.Slice
+v62.SliceCenter = Rect.new(12, 12, 12, 12)
+v63.Name = "Sample"
+v63.Parent = v60
+v63.BackgroundColor3 = Color3.new(1, 1, 1)
+v63.BackgroundTransparency = 1
+v63.Position = UDim2.new(0.800000012, 0, 0.0500000007, 0)
+v63.Size = UDim2.new(0, 25, 0, 25)
+v63.Image = "rbxassetid://2851929490"
+v63.ScaleType = Enum.ScaleType.Slice
+v63.SliceCenter = Rect.new(4, 4, 4, 4)
+v64.Name = "Saturation"
+v64.Parent = v60
+v64.BackgroundColor3 = Color3.new(1, 1, 1)
+v64.Position = UDim2.new(0.649999976, 0, 0.0500000007, 0)
+v64.Size = UDim2.new(0, 15, 0, 100)
+v64.Image = "rbxassetid://3641079629"
+v65.Name = "Indicator"
+v65.Parent = v64
+v65.BackgroundColor3 = Color3.new(1, 1, 1)
+v65.BorderSizePixel = 0
+v65.Size = UDim2.new(0, 20, 0, 2)
+v65.ZIndex = 2
+v66.Name = "Switch"
+v66.Parent = v6
+v66.BackgroundColor3 = Color3.new(1, 1, 1)
+v66.BackgroundTransparency = 1
+v66.BorderSizePixel = 0
+v66.Position = UDim2.new(0.229411766, 0, 0.20714286, 0)
+v66.Size = UDim2.new(0, 20, 0, 20)
+v66.ZIndex = 2
+v66.Font = Enum.Font.SourceSans
+v66.Text = ""
+v66.TextColor3 = v3.main_text_color
+v66.TextSize = 18
+v67.Name = "TextButton_Roundify_4px"
+v67.Parent = v66
+v67.BackgroundColor3 = Color3.new(1, 1, 1)
+v67.BackgroundTransparency = 1
+v67.Size = UDim2.new(1, 0, 1, 0)
+v67.Image = "rbxassetid://2851929490"
+v67.ImageColor3 = Color3.new(0.160784, 0.290196, 0.478431)
+v67.ImageTransparency = 0.5
+v67.ScaleType = Enum.ScaleType.Slice
+v67.SliceCenter = Rect.new(4, 4, 4, 4)
+v68.Name = "Title"
+v68.Parent = v66
+v68.BackgroundColor3 = Color3.new(1, 1, 1)
+v68.BackgroundTransparency = 1
+v68.Position = UDim2.new(1.20000005, 0, 0, 0)
+v68.Size = UDim2.new(0, 20, 0, 20)
+v68.Font = Enum.Font.GothamSemibold
+v68.Text = "Switch"
+v68.TextColor3 = Color3.new(0.784314, 0.784314, 0.784314)
+v68.TextSize = 14
+v68.TextXAlignment = Enum.TextXAlignment.Left
+v69.Name = "Button"
+v69.Parent = v6
+v69.BackgroundColor3 = Color3.new(0.160784, 0.290196, 0.478431)
+v69.BackgroundTransparency = 1
+v69.BorderSizePixel = 0
+v69.Size = UDim2.new(0, 91, 0, 20)
+v69.ZIndex = 2
+v69.Font = Enum.Font.GothamSemibold
+v69.TextColor3 = v3.main_text_color
+v69.TextSize = 14
+v70.Name = "TextButton_Roundify_4px"
+v70.Parent = v69
+v70.BackgroundColor3 = Color3.new(1, 1, 1)
+v70.BackgroundTransparency = 1
+v70.Size = UDim2.new(1, 0, 1, 0)
+v70.Image = "rbxassetid://2851929490"
+v70.ImageColor3 = Color3.new(0.160784, 0.290196, 0.478431)
+v70.ScaleType = Enum.ScaleType.Slice
+v70.SliceCenter = Rect.new(4, 4, 4, 4)
+v71.Name = "DropdownButton"
+v71.Parent = v6
+v71.BackgroundColor3 = Color3.new(0.129412, 0.133333, 0.141176)
+v71.BorderSizePixel = 0
+v71.Size = UDim2.new(1, 0, 0, 20)
+v71.ZIndex = 3
+v71.Font = Enum.Font.GothamBold
+v71.Text = "      Button"
+v71.TextColor3 = Color3.new(0.784314, 0.784314, 0.784314)
+v71.TextSize = 14
+v71.TextXAlignment = Enum.TextXAlignment.Left
+v72.Name = "Keybind"
+v72.Parent = v6
+v72.BackgroundColor3 = Color3.new(1, 1, 1)
+v72.BackgroundTransparency = 1
+v72.Size = UDim2.new(0, 200, 0, 20)
+v72.Image = "rbxassetid://2851929490"
+v72.ImageColor3 = Color3.new(0.203922, 0.207843, 0.219608)
+v72.ScaleType = Enum.ScaleType.Slice
+v72.SliceCenter = Rect.new(4, 4, 4, 4)
+v73.Name = "Title"
+v73.Parent = v72
+v73.BackgroundColor3 = Color3.new(1, 1, 1)
+v73.BackgroundTransparency = 1
+v73.Size = UDim2.new(0, 0, 1, 0)
+v73.Font = Enum.Font.GothamBold
+v73.Text = "Keybind"
+v73.TextColor3 = Color3.new(0.784314, 0.784314, 0.784314)
+v73.TextSize = 14
+v73.TextXAlignment = Enum.TextXAlignment.Left
+v74.Name = "Input"
+v74.Parent = v72
+v74.BackgroundColor3 = Color3.new(1, 1, 1)
+v74.BackgroundTransparency = 1
+v74.BorderSizePixel = 0
+v74.Position = UDim2.new(1, - 85, 0, 2)
+v74.Size = UDim2.new(0, 80, 1, - 4)
+v74.ZIndex = 2
+v74.Font = Enum.Font.GothamSemibold
+v74.Text = "RShift"
+v74.TextColor3 = Color3.new(0.784314, 0.784314, 0.784314)
+v74.TextSize = 12
+v74.TextWrapped = true
+v75.Name = "Input_Roundify_4px"
+v75.Parent = v74
+v75.BackgroundColor3 = Color3.new(1, 1, 1)
+v75.BackgroundTransparency = 1
+v75.Size = UDim2.new(1, 0, 1, 0)
+v75.Image = "rbxassetid://2851929490"
+v75.ImageColor3 = Color3.new(0.290196, 0.294118, 0.313726)
+v75.ScaleType = Enum.ScaleType.Slice
+v75.SliceCenter = Rect.new(4, 4, 4, 4)
+v76.Name = "Windows"
+v76.Parent = v5
+v76.BackgroundColor3 = Color3.new(1, 1, 1)
+v76.BackgroundTransparency = 1
+v76.Position = UDim2.new(0, 20, 0, 20)
+v76.Size = UDim2.new(1, 20, 1, - 20)
+script.Parent = v5
+local vu77 = game:GetService("UserInputService")
+local vu78 = game:GetService("TweenService")
+local vu79 = game:GetService("RunService")
+local vu80 = game:GetService("Players").LocalPlayer:GetMouse()
+local vu81 = script.Parent:WaitForChild("Prefabs")
+local vu82 = script.Parent:FindFirstChild("Windows")
+local vu83 = {
+    binding = false
+}
+local function vu87(p84, p85, p86)
+    vu78:Create(p84, TweenInfo.new(p86 or 0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), p85):Play()
+end
+local function vu100(p88, p89, p90)
+    local v91 = p88 / 255
+    local v92 = p89 / 255
+    local v93 = p90 / 255
+    local v94 = math.max(v91, v92, v93)
+    local v95 = math.min(v91, v92, v93)
+    local v96 = nil
+    local v97 = v94 - v95
+    local v98 = v94 == 0 and 0 or v97 / v94
+    local v99
+    if v94 == v95 then
+        v99 = 0
+    else
+        if v94 == v91 then
+            v96 = (v92 - v93) / v97
+            if v92 < v93 then
+                v96 = v96 + 6
+            end
+        elseif v94 == v92 then
+            v96 = (v93 - v91) / v97 + 2
+        elseif v94 == v93 then
+            v96 = (v91 - v92) / v97 + 4
+        end
+        v99 = v96 / 6
+    end
+    return v99, v98, v94
+end
+local function vu105(pu101, pu102)
+    local v103, v104 = pcall(function()
+        return pu101[tostring(pu102)]
+    end)
+    if v103 then
+        return v104
+    end
+end
+local function vu107(p106)
+    return p106.TextBounds.X + 15
+end
+local function vu110()
+    local v108 = vu77
+    local v109 = vu77
+    return Vector2.new(v108:GetMouseLocation().X + 1, v109:GetMouseLocation().Y - 35)
+end
+local function vu118(pu111, pu112, pu113)
+    spawn(function()
+        pu111.ClipsDescendants = true
+        local v114 = vu81:FindFirstChild("Circle"):Clone()
+        v114.Parent = pu111
+        v114.ZIndex = 1000
+        local v115 = pu112 - v114.AbsolutePosition.X
+        local v116 = pu113 - v114.AbsolutePosition.Y
+        v114.Position = UDim2.new(0, v115, 0, v116)
+        local v117 = 0
+        if pu111.AbsoluteSize.X <= pu111.AbsoluteSize.Y then
+            if pu111.AbsoluteSize.X >= pu111.AbsoluteSize.Y then
+                if pu111.AbsoluteSize.X == pu111.AbsoluteSize.Y then
+                    v117 = pu111.AbsoluteSize.X * 1.5
+                end
+            else
+                v117 = pu111.AbsoluteSize.Y * 1.5
+            end
+        else
+            v117 = pu111.AbsoluteSize.X * 1.5
+        end
+        v114:TweenSizeAndPosition(UDim2.new(0, v117, 0, v117), UDim2.new(0.5, - v117 / 2, 0.5, - v117 / 2), "Out", "Quad", 0.5, false, nil)
+        vu87(v114, {
+            ImageTransparency = 1
+        }, 0.5)
+        wait(0.5)
+        v114:Destroy()
+    end)
+end
+local vu119 = 0
+local v120 = {}
+local function vu130()
+    local v121 = vu81:FindFirstChild("UIListLayout"):Clone()
+    v121.Parent = vu82
+    local v122 = next
+    local v123, v124 = vu82:GetChildren()
+    local v125 = {}
+    while true do
+        local v126
+        v124, v126 = v122(v123, v124)
+        if v124 == nil then
+            break
+        end
+        if not v126:IsA("UIListLayout") then
+            v125[v126] = v126.AbsolutePosition
+        end
+    end
+    v121:Destroy()
+    local v127 = next
+    local v128 = nil
+    while true do
+        local v129
+        v128, v129 = v127(v125, v128)
+        if v128 == nil then
+            break
+        end
+        v128.Position = UDim2.new(0, v129.X, 0, v129.Y)
+    end
+end
+function v120.FormatWindows(_)
+    vu130()
+end
+function v120.AddWindow(_, p131, pu132)
+    vu119 = vu119 + 1
+    local v133 = tostring(p131 or "New Window")
+    if typeof(pu132) ~= "table" or not pu132 then
+        pu132 = vu2
+    end
+    pu132.tween_time = 0.1
+    local vu134 = vu81:FindFirstChild("Window"):Clone()
+    vu134.Parent = vu82
+    local v135 = vu134
+    vu134.FindFirstChild(v135, "Title").Text = v133
+    vu134.Size = UDim2.new(0, pu132.min_size.X, 0, pu132.min_size.Y)
+    vu134.Position = UDim2.new(0, pu132.main_Pos.X.Offset, 0, pu132.main_Pos.Y.Offset)
+    vu134.ZIndex = vu134.ZIndex + vu119 * 10
+    local v136 = vu134
+    vu134.FindFirstChild(v136, "Title")
+    local v137 = vu134
+    local vu138 = vu134.FindFirstChild(v137, "Bar")
+    local v139 = vu138
+    local vu140 = vu138.FindFirstChild(v139, "Base")
+    local v141 = vu138
+    local vu142 = vu138.FindFirstChild(v141, "Top")
+    local v143 = vu134
+    local vu144 = vu134.FindFirstChild(v143, "TabSelection"):FindFirstChild("Frame")
+    local v145 = vu138
+    vu138.FindFirstChild(v145, "Toggle")
+    spawn(function()
+        while true do
+            vu138.BackgroundColor3 = pu132.main_color
+            vu140.BackgroundColor3 = pu132.main_color
+            vu140.ImageColor3 = pu132.main_color
+            vu142.ImageColor3 = pu132.main_color
+            vu144.BackgroundColor3 = pu132.main_color
+            vu79.Heartbeat:Wait()
+        end
+    end)
+    local v146 = vu134
+    local vu147 = vu134.WaitForChild(v146, "Resizer")
+    local v148 = {}
+    local vu149 = game:GetService("UserInputService")
+    local vu150 = {}
+    vu150.__index = vu150
+    function vu150.new(p151)
+        local vu152 = setmetatable({}, vu150)
+        vu152.frame = p151
+        vu152.held = false
+        vu152.startPosition = nil
+        vu152.startInputPosition = nil
+        vu152.draggable = true
+        vu152.draggerCache = true
+        vu152.frame.Active = true
+        vu152.frame.MouseLeave:Connect(function()
+            vu152.draggerCache = false
+        end)
+        vu152.frame.MouseEnter:Connect(function()
+            vu152.draggerCache = true
+        end)
+        function vu152.onInputChanged(p153, p154)
+            if p153.held then
+                local v155 = p154.Position - p153.startInputPosition
+                local v156 = p153.startPosition + UDim2.new(0, v155.X, 0, v155.Y)
+                p153.frame.Position = v156
+            end
+        end
+        function vu152.onInputEnded(p157, p158)
+            if p158.UserInputType == Enum.UserInputType.MouseButton1 or p158.UserInputType == Enum.UserInputType.Touch then
+                p157.held = false
+            end
+        end
+        vu152.frame.InputBegan:Connect(function(pu159)
+            if (pu159.UserInputType == Enum.UserInputType.MouseButton1 or pu159.UserInputType == Enum.UserInputType.Touch) and (vu152.draggerCache and vu152.draggable) then
+                vu152.held = true
+                vu152.startPosition = vu152.frame.Position
+                vu152.startInputPosition = pu159.Position
+                pu159.Changed:Connect(function()
+                    if pu159.UserInputState == Enum.UserInputState.End then
+                        vu152:onInputEnded(pu159)
+                    end
+                end)
+            end
+        end)
+        vu149.InputChanged:Connect(function(p160)
+            if p160.UserInputType == Enum.UserInputType.MouseMovement or p160.UserInputType == Enum.UserInputType.Touch then
+                vu152:onInputChanged(p160)
+            end
+        end)
+        return vu152
+    end
+    function vu150.setDraggable(p161)
+        p161.draggable = nil
+    end
+    local vu162 = vu150.new(vu134)
+    local vu163 = vu80.Icon
+    local vu164 = false
+    vu147.MouseEnter:Connect(function()
+        if pu132.can_resize then
+            vu163 = vu80.Icon
+        end
+        vu162:setDraggable(false)
+        vu164 = true
+    end)
+    vu147.MouseLeave:Connect(function()
+        vu164 = false
+        if pu132.can_resize then
+            vu80.Icon = vu163
+        end
+        vu162:setDraggable(true)
+    end)
+    local vu165 = false
+    vu77.InputBegan:Connect(function(p166)
+        if p166.UserInputType == Enum.UserInputType.MouseButton1 then
+            vu165 = true
+            spawn(function()
+                if vu164 and (vu147.Active and pu132.can_resize) then
+                    while vu165 and vu147.Active do
+                        local v167 = vu110()
+                        local v168 = v167.X - vu134.AbsolutePosition.X
+                        local v169 = v167.Y - vu134.AbsolutePosition.Y
+                        if pu132.min_size.X > v168 or pu132.min_size.Y > v169 then
+                            if pu132.min_size.X > v168 then
+                                if pu132.min_size.Y > v169 then
+                                    vu87(vu134, {
+                                        Size = UDim2.new(0, pu132.min_size.X, 0, pu132.min_size.Y)
+                                    }, pu132.tween_time)
+                                else
+                                    vu87(vu134, {
+                                        Size = UDim2.new(0, pu132.min_size.X, 0, v169)
+                                    }, pu132.tween_time)
+                                end
+                            else
+                                vu87(vu134, {
+                                    Size = UDim2.new(0, v168, 0, pu132.min_size.Y)
+                                }, pu132.tween_time)
+                            end
+                        else
+                            vu87(vu134, {
+                                Size = UDim2.new(0, v168, 0, v169)
+                            }, pu132.tween_time)
+                        end
+                        vu79.Heartbeat:Wait()
+                    end
+                end
+            end)
+        end
+    end)
+    vu77.InputEnded:Connect(function(p170)
+        if p170.UserInputType == Enum.UserInputType.MouseButton1 then
+            vu165 = false
+        end
+    end)
+    local v171 = vu134
+    local vu172 = vu134.FindFirstChild(v171, "Bar"):FindFirstChild("Toggle")
+    local vu173 = true
+    local vu174 = true
+    local vu175 = {}
+    local vu176 = vu134.AbsoluteSize.Y
+    vu172.Activated:Connect(function()
+        if vu174 then
+            vu174 = false
+            if vu173 then
+                vu175 = {}
+                local v177 = next
+                local v178, v179 = vu134:FindFirstChild("Tabs"):GetChildren()
+                while true do
+                    local v180
+                    v179, v180 = v177(v178, v179)
+                    if v179 == nil then
+                        break
+                    end
+                    vu175[v180] = v180.Visible
+                    v180.Visible = false
+                end
+                vu147.Active = false
+                vu176 = vu134.AbsoluteSize.Y
+                vu87(vu172, {
+                    Rotation = 0
+                }, pu132.tween_time)
+                vu87(vu134, {
+                    Size = UDim2.new(0, vu134.AbsoluteSize.X, 0, 26)
+                }, pu132.tween_time)
+                vu172.Parent:FindFirstChild("Base").Transparency = 1
+            else
+                local v181 = next
+                local v182 = vu175
+                local v183 = nil
+                while true do
+                    local v184
+                    v183, v184 = v181(v182, v183)
+                    if v183 == nil then
+                        break
+                    end
+                    v183.Visible = v184
+                end
+                vu147.Active = true
+                vu87(vu172, {
+                    Rotation = 90
+                }, pu132.tween_time)
+                vu87(vu134, {
+                    Size = UDim2.new(0, vu134.AbsoluteSize.X, 0, vu176)
+                }, pu132.tween_time)
+                vu172.Parent:FindFirstChild("Base").Transparency = 0
+            end
+            vu173 = not vu173
+            wait(pu132.tween_time)
+            vu174 = true
+        end
+    end)
+    local v185 = vu134
+    local vu186 = vu134.FindFirstChild(v185, "Tabs")
+    local v187 = vu134
+    local vu188 = vu134.FindFirstChild(v187, "TabSelection")
+    local v189 = vu188
+    local vu190 = vu188.FindFirstChild(v189, "TabButtons")
+    function v148.AddTab(_, p191)
+        local vu192 = {}
+        local v193 = tostring(p191 or "New Tab")
+        vu188.Visible = true
+        local vu194 = vu81:FindFirstChild("TabButton"):Clone()
+        vu194.Parent = vu190
+        vu194.Text = v193
+        vu194.Size = UDim2.new(0, vu107(vu194), 0, 20)
+        vu194.ZIndex = vu194.ZIndex + vu119 * 10
+        local v195 = vu194
+        local v196 = vu194
+        vu194.GetChildren(v195)[1].ZIndex = vu194.GetChildren(v196)[1].ZIndex + vu119 * 10
+        local vu197 = vu81:FindFirstChild("Tab"):Clone()
+        vu197.Parent = vu186
+        vu197.ZIndex = vu197.ZIndex + vu119 * 10
+        local vu198 = false
+        local function vu199()
+            if not vu198 then
+                vu134.Visible = false
+            end
+        end
+        local function vu208()
+            if not vu198 then
+                local v200 = next
+                local v201, v202 = vu190:GetChildren()
+                while true do
+                    local v203
+                    v202, v203 = v200(v201, v202)
+                    if v202 == nil then
+                        break
+                    end
+                    if not v203:IsA("UIListLayout") then
+                        v203:GetChildren()[1].ImageColor3 = Color3.fromRGB(52, 53, 56)
+                        vu87(v203, {
+                            Size = UDim2.new(0, v203.AbsoluteSize.X, 0, 20)
+                        }, pu132.tween_time)
+                    end
+                end
+                local v204 = next
+                local v205, v206 = vu186:GetChildren()
+                while true do
+                    local v207
+                    v206, v207 = v204(v205, v206)
+                    if v206 == nil then
+                        break
+                    end
+                    v207.Visible = false
+                end
+                vu87(vu194, {
+                    Size = UDim2.new(0, vu194.AbsoluteSize.X, 0, 25)
+                }, pu132.tween_time)
+                vu194:GetChildren()[1].ImageColor3 = Color3.fromRGB(73, 75, 79)
+                vu197.Visible = true
+            end
+        end
+        vu194.Activated:Connect(function()
+            vu208()
+        end)
+        function vu192.Show(_)
+            vu208()
+        end
+        function vu192.Hide(_)
+            vu199()
+        end
+        function vu192.AddLabel(_, p209)
+            local v210 = tostring(p209 or "New Label")
+            local v211 = vu81:FindFirstChild("Label"):Clone()
+            v211.Parent = vu197
+            v211.Text = v210
+            v211.Size = UDim2.new(0, vu107(v211), 0, 20)
+            v211.ZIndex = v211.ZIndex + vu119 * 10
+            return v211
+        end
+        function vu192.AddButton(_, p212, p213, p214)
+            local v215 = tostring(p212 or "New Button")
+            local vu216 = (typeof(p214) ~= "function" or not p214) and function()
+            end or p214
+            local vu217 = p213 or pu132.main_color
+            local vu218 = vu81:FindFirstChild("Button"):Clone()
+            vu218.Parent = vu197
+            vu218.Text = v215
+            vu218.Size = UDim2.new(0, vu107(vu218), 0, 20)
+            vu218.ZIndex = vu218.ZIndex + vu119 * 10
+            local v219 = vu218
+            local v220 = vu218
+            vu218.GetChildren(v219)[1].ZIndex = vu218.GetChildren(v220)[1].ZIndex + vu119 * 10
+            spawn(function()
+                while true do
+                    if vu218 and vu218:GetChildren()[1] then
+                        vu218:GetChildren()[1].ImageColor3 = vu217
+                    end
+                    vu79.Heartbeat:Wait()
+                end
+            end)
+            vu218.Activated:Connect(function()
+                vu118(vu218, vu80.X, vu80.Y)
+                pcall(vu216)
+            end)
+            return vu218
+        end
+        function vu192.AddSwitch(_, p221, p222)
+            local v223 = {}
+            local v224 = tostring(p221 or "New Switch")
+            local vu225 = (typeof(p222) ~= "function" or not p222) and function()
+            end or p222
+            local vu226 = vu81:FindFirstChild("Switch"):Clone()
+            vu226.Parent = vu197
+            local v227 = vu226
+            vu226.FindFirstChild(v227, "Title").Text = v224
+            local v228 = vu226
+            local v229 = vu226
+            vu226.FindFirstChild(v228, "Title").ZIndex = vu226.FindFirstChild(v229, "Title").ZIndex + vu119 * 10
+            vu226.ZIndex = vu226.ZIndex + vu119 * 10
+            local v230 = vu226
+            local v231 = vu226
+            vu226.GetChildren(v230)[1].ZIndex = vu226.GetChildren(v231)[1].ZIndex + vu119 * 10
+            spawn(function()
+                while true do
+                    if vu226 and vu226:GetChildren()[1] then
+                        vu226:GetChildren()[1].ImageColor3 = pu132.main_color
+                    end
+                    vu79.Heartbeat:Wait()
+                end
+            end)
+            local vu232 = false
+            vu226.Activated:Connect(function()
+                vu232 = not vu232
+                vu226.Text = vu232 and utf8.char(10003) or ""
+                pcall(vu225, vu232)
+            end)
+            function v223.Set(_, p233)
+                if typeof(p233) ~= "boolean" or not p233 then
+                    p233 = false
+                end
+                vu232 = p233
+                vu226.Text = vu232 and utf8.char(10003) or ""
+                pcall(vu225, vu232)
+            end
+            return v223, vu226
+        end
+        function vu192.AddTextBox(_, p234, p235, p236)
+            local v237 = tostring(p234 or "New TextBox")
+            local vu238 = (typeof(p235) ~= "function" or not p235) and function()
+            end or p235
+            local vu239 = {
+                clear = ((typeof(p236) ~= "table" or not p236) and {
+                    clear = true
+                } or p236).clear == true
+            }
+            local vu240 = vu81:FindFirstChild("TextBox"):Clone()
+            vu240.Parent = vu197
+            vu240.PlaceholderText = v237
+            vu240.ZIndex = vu240.ZIndex + vu119 * 10
+            local v241 = vu240
+            local v242 = vu240
+            vu240.GetChildren(v241)[1].ZIndex = vu240.GetChildren(v242)[1].ZIndex + vu119 * 10
+            vu240.FocusLost:Connect(function(p243)
+                if p243 and # vu240.Text > 0 then
+                    pcall(vu238, vu240.Text)
+                    if vu239.clear then
+                        vu240.Text = ""
+                    end
+                end
+            end)
+            return vu240
+        end
+        function vu192.AddSlider(_, p244, p245, p246)
+            local v247 = {}
+            local v248 = tostring(p244 or "New Slider")
+            local vu249 = (typeof(p245) ~= "function" or not p245) and function()
+            end or p245
+            local v250 = (typeof(p246) ~= "table" or not p246) and {} or p246
+            local vu251 = {
+                min = v250.min or 0,
+                max = v250.max or 100,
+                readonly = v250.readonly or false
+            }
+            local vu252 = vu81:FindFirstChild("Slider"):Clone()
+            vu252.Parent = vu197
+            vu252.ZIndex = vu252.ZIndex + vu119 * 10
+            local v253 = vu252
+            local v254 = vu252.FindFirstChild(v253, "Title")
+            local v255 = vu252
+            local vu256 = vu252.FindFirstChild(v255, "Indicator")
+            local v257 = vu252
+            local vu258 = vu252.FindFirstChild(v257, "Value")
+            v254.ZIndex = v254.ZIndex + vu119 * 10
+            vu256.ZIndex = vu256.ZIndex + vu119 * 10
+            vu258.ZIndex = vu258.ZIndex + vu119 * 10
+            v254.Text = v248
+            local vu259 = false
+            vu252.MouseEnter:Connect(function()
+                vu259 = true
+                vu162:setDraggable(false)
+            end)
+            vu252.MouseLeave:Connect(function()
+                vu259 = false
+                vu162:setDraggable(true)
+            end)
+            local vu260 = false
+            vu77.InputBegan:Connect(function(p261)
+                if p261.UserInputType == Enum.UserInputType.MouseButton1 then
+                    vu260 = true
+                    spawn(function()
+                        if vu259 and not vu251.readonly then
+                            while vu260 and not vu198 do
+                                local v262 = vu110()
+                                local v263 = (vu252.AbsoluteSize.X - (vu252.AbsoluteSize.X - (v262.X - vu252.AbsolutePosition.X) + 1)) / vu252.AbsoluteSize.X
+                                local v264 = 0
+                                local v265 = 1
+                                if v264 <= v263 and v263 <= v265 then
+                                    v265 = v263
+                                elseif v263 < v264 then
+                                    v265 = v264
+                                elseif v265 >= v263 then
+                                    v265 = v264
+                                end
+                                vu87(vu256, {
+                                    Size = UDim2.new(v265 or v264, 0, 0, 20)
+                                }, pu132.tween_time)
+                                local v266 = math.floor((v265 or v264) * 100)
+                                local v267 = vu251.max
+                                local v268 = vu251.min
+                                local v269 = v267 - v268
+                                local v270 = math.floor(v269 / 100 * v266 + v268)
+                                vu258.Text = tostring(v270)
+                                pcall(vu249, v270)
+                                vu79.Heartbeat:Wait()
+                            end
+                        end
+                    end)
+                end
+            end)
+            vu77.InputEnded:Connect(function(p271)
+                if p271.UserInputType == Enum.UserInputType.MouseButton1 then
+                    vu260 = false
+                end
+            end)
+            function v247.Set(_, p272)
+                local v273 = tonumber(p272) or 0
+                if 0 > v273 or v273 > 100 then
+                    v273 = false
+                end
+                local v274 = v273 / 100
+                vu87(vu256, {
+                    Size = UDim2.new(v274 or 0, 0, 0, 20)
+                }, pu132.tween_time)
+                local v275 = math.floor((v274 or 0) * 100)
+                local v276 = vu251.max
+                local v277 = vu251.min
+                local v278 = v276 - v277
+                local v279 = math.floor(v278 / 100 * v275 + v277)
+                vu258.Text = tostring(v279)
+                pcall(vu249, v279)
+            end
+            v247:Set(vu251.min)
+            return v247, vu252
+        end
+        function vu192.AddKeybind(_, p280, p281, p282)
+            local vu283 = {}
+            local v284 = tostring(p280 or "New Keybind")
+            local vu285 = (typeof(p281) ~= "function" or not p281) and function()
+            end or p281
+            local v286 = {
+                standard = ((typeof(p282) ~= "table" or not p282) and {} or p282).standard or Enum.KeyCode.RightShift
+            }
+            local v287 = vu81:FindFirstChild("Keybind"):Clone()
+            local vu288 = v287:FindFirstChild("Input")
+            local v289 = v287:FindFirstChild("Title")
+            v287.ZIndex = v287.ZIndex + vu119 * 10
+            vu288.ZIndex = vu288.ZIndex + vu119 * 10
+            local v290 = vu288
+            local v291 = vu288
+            vu288.GetChildren(v290)[1].ZIndex = vu288.GetChildren(v291)[1].ZIndex + vu119 * 10
+            v289.ZIndex = v289.ZIndex + vu119 * 10
+            v287.Parent = vu197
+            v289.Text = "  " .. v284
+            v287.Size = UDim2.new(0, vu107(v289) + 80, 0, 20)
+            local vu292 = {
+                RightControl = "RightCtrl",
+                LeftControl = "LeftCtrl",
+                LeftShift = "LShift",
+                RightShift = "RShift",
+                MouseButton1 = "Mouse1",
+                MouseButton2 = "Mouse2"
+            }
+            local vu293 = v286.standard
+            function vu283.SetKeybind(_, p294)
+                vu288.Text = vu292[p294.Name] or p294.Name
+                vu293 = p294
+            end
+            vu77.InputBegan:Connect(function(p295, p296)
+                if vu83.binding then
+                    spawn(function()
+                        wait()
+                        vu83.binding = false
+                    end)
+                elseif p295.KeyCode == vu293 and not p296 then
+                    pcall(vu285, vu293)
+                end
+            end)
+            vu283:SetKeybind(v286.standard)
+            vu288.Activated:Connect(function()
+                if not vu83.binding then
+                    vu288.Text = "..."
+                    vu83.binding = true
+                    local v297, _ = vu77.InputBegan:Wait()
+                    vu283:SetKeybind(v297.KeyCode)
+                end
+            end)
+            return vu283, vu293
+        end
+        function vu192.AddDropdown(_, p298, p299)
+            local v300 = {}
+            local v301 = tostring(p298 or "New Dropdown")
+            local vu302 = (typeof(p299) ~= "function" or not p299) and function()
+            end or p299
+            local vu303 = vu81:FindFirstChild("Dropdown"):Clone()
+            local v304 = vu303
+            local vu305 = vu303.FindFirstChild(v304, "Box")
+            local v306 = vu305
+            local vu307 = vu305.FindFirstChild(v306, "Objects")
+            local v308 = vu303
+            local vu309 = vu303.FindFirstChild(v308, "Indicator")
+            vu303.ZIndex = vu303.ZIndex + vu119 * 10
+            vu305.ZIndex = vu305.ZIndex + vu119 * 10
+            vu307.ZIndex = vu307.ZIndex + vu119 * 10
+            vu309.ZIndex = vu309.ZIndex + vu119 * 10
+            local v310 = vu303
+            local v311 = vu303
+            vu303.GetChildren(v310)[3].ZIndex = vu303.GetChildren(v311)[3].ZIndex + vu119 * 10
+            vu303.Parent = vu197
+            vu303.Text = "      " .. v301
+            vu305.Size = UDim2.new(1, 0, 0, 0)
+            local vu312 = false
+            vu303.Activated:Connect(function()
+                vu312 = not vu312
+                local v313 = (# vu307:GetChildren() - 1) * 20
+                if # vu307:GetChildren() - 1 >= 10 then
+                    local v314 = vu307
+                    vu307.CanvasSize = UDim2.new(0, 0, (# v314:GetChildren() - 1) * 0.1, 0)
+                    v313 = 200
+                end
+                if vu312 then
+                    if vu198 then
+                        return
+                    end
+                    vu198 = true
+                    vu87(vu305, {
+                        Size = UDim2.new(1, 0, 0, v313)
+                    }, pu132.tween_time)
+                    vu87(vu309, {
+                        Rotation = 90
+                    }, pu132.tween_time)
+                else
+                    vu198 = false
+                    vu87(vu305, {
+                        Size = UDim2.new(1, 0, 0, 0)
+                    }, pu132.tween_time)
+                    vu87(vu309, {
+                        Rotation = - 90
+                    }, pu132.tween_time)
+                end
+            end)
+            function v300.Add(_, p315)
+                local v316 = {}
+                local vu317 = tostring(p315 or "New Object")
+                local vu318 = vu81:FindFirstChild("DropdownButton"):Clone()
+                vu318.Parent = vu307
+                vu318.Text = vu317
+                vu318.ZIndex = vu318.ZIndex + vu119 * 10
+                vu318.MouseEnter:Connect(function()
+                    vu318.BackgroundColor3 = pu132.main_color
+                end)
+                vu318.MouseLeave:Connect(function()
+                    vu318.BackgroundColor3 = Color3.fromRGB(33, 34, 36)
+                end)
+                if vu312 then
+                    local v319 = (# vu307:GetChildren() - 1) * 20
+                    if # vu307:GetChildren() - 1 >= 10 then
+                        local v320 = vu307
+                        vu307.CanvasSize = UDim2.new(0, 0, (# v320:GetChildren() - 1) * 0.1, 0)
+                        v319 = 200
+                    end
+                    vu87(vu305, {
+                        Size = UDim2.new(1, 0, 0, v319)
+                    }, pu132.tween_time)
+                end
+                vu318.Activated:Connect(function()
+                    if vu198 then
+                        vu303.Text = "      [ " .. vu317 .. " ]"
+                        vu198 = false
+                        vu312 = false
+                        vu87(vu305, {
+                            Size = UDim2.new(1, 0, 0, 0)
+                        }, pu132.tween_time)
+                        vu87(vu309, {
+                            Rotation = - 90
+                        }, pu132.tween_time)
+                        pcall(vu302, vu317)
+                    end
+                end)
+                function v316.Remove(_)
+                    vu318:Destroy()
+                end
+                return vu318, v316
+            end
+            return v300, vu303
+        end
+        function vu192.AddColorPicker(_, p321)
+            local v322 = {}
+            local vu323 = (typeof(p321) ~= "function" or not p321) and function()
+            end or p321
+            local v324 = vu81:FindFirstChild("ColorPicker"):Clone()
+            v324.Parent = vu197
+            v324.ZIndex = v324.ZIndex + vu119 * 10
+            local vu325 = v324:FindFirstChild("Palette")
+            local vu326 = v324:FindFirstChild("Sample")
+            local vu327 = v324:FindFirstChild("Saturation")
+            vu325.ZIndex = vu325.ZIndex + vu119 * 10
+            vu326.ZIndex = vu326.ZIndex + vu119 * 10
+            vu327.ZIndex = vu327.ZIndex + vu119 * 10
+            local vu328 = 0
+            local vu329 = 1
+            local vu330 = 1
+            local function vu332()
+                local v331 = Color3.fromHSV(vu328, vu329, vu330)
+                vu326.ImageColor3 = v331
+                vu327.ImageColor3 = Color3.fromHSV(vu328, 1, 1)
+                pcall(vu323, v331)
+            end
+            vu326.ImageColor3 = Color3.fromHSV(vu328, vu329, vu330)
+            vu327.ImageColor3 = Color3.fromHSV(vu328, 1, 1)
+            local vu333 = false
+            local vu334 = false
+            vu325.MouseEnter:Connect(function()
+                vu162:setDraggable(false)
+                vu333 = true
+            end)
+            vu325.MouseLeave:Connect(function()
+                vu162:setDraggable(true)
+                vu333 = false
+            end)
+            vu327.MouseEnter:Connect(function()
+                vu162:setDraggable(false)
+                vu334 = true
+            end)
+            vu327.MouseLeave:Connect(function()
+                vu162:setDraggable(true)
+                vu334 = false
+            end)
+            local v335 = vu325
+            local vu336 = vu325.FindFirstChild(v335, "Indicator")
+            local v337 = vu327
+            local vu338 = vu327.FindFirstChild(v337, "Indicator")
+            vu336.ZIndex = vu336.ZIndex + vu119 * 10
+            vu338.ZIndex = vu338.ZIndex + vu119 * 10
+            local vu339 = false
+            vu77.InputBegan:Connect(function(p340)
+                if p340.UserInputType == Enum.UserInputType.MouseButton1 then
+                    vu339 = true
+                    spawn(function()
+                        while vu339 and (vu333 and not vu198) do
+                            local v341 = vu110()
+                            local v342 = vu325.AbsoluteSize.X - (v341.X - vu325.AbsolutePosition.X) + 1
+                            local v343 = vu325.AbsoluteSize.Y - (v341.Y - vu325.AbsolutePosition.Y) + 1.5
+                            Color3.fromHSV(v342 / 100, v343 / 100, 0)
+                            vu328 = v342 / 100
+                            vu329 = v343 / 100
+                            vu87(vu336, {
+                                Position = UDim2.new(0, math.abs(v342 - 100) - vu336.AbsoluteSize.X / 2, 0, math.abs(v343 - 100) - vu336.AbsoluteSize.Y / 2)
+                            }, pu132.tween_time)
+                            vu332()
+                            vu79.Heartbeat:Wait()
+                        end
+                        while vu339 and (vu334 and not vu198) do
+                            local v344 = vu110()
+                            local v345 = vu325.AbsoluteSize.Y - (v344.Y - vu325.AbsolutePosition.Y) + 1.5
+                            vu330 = v345 / 100
+                            vu87(vu338, {
+                                Position = UDim2.new(0, 0, 0, math.abs(v345 - 100))
+                            }, pu132.tween_time)
+                            vu332()
+                            vu79.Heartbeat:Wait()
+                        end
+                    end)
+                end
+            end)
+            vu77.InputEnded:Connect(function(p346)
+                if p346.UserInputType == Enum.UserInputType.MouseButton1 then
+                    vu339 = false
+                end
+            end)
+            function v322.Set(_, p347)
+                if typeof(p347) ~= "Color3" or not p347 then
+                    p347 = Color3.new(1, 1, 1)
+                end
+                local v348, _, _ = vu100(p347.r * 255, p347.g * 255, p347.b * 255)
+                vu326.ImageColor3 = p347
+                vu327.ImageColor3 = Color3.fromHSV(v348, 1, 1)
+                pcall(vu323, p347)
+            end
+            return v322, v324
+        end
+        function vu192.AddConsole(_, p349)
+            local v350 = (typeof(p349) ~= "table" or not p349) and {
+                readonly = true,
+                full = false
+            } or p349
+            local v351 = {
+                y = tonumber(v350.y) or 200,
+                source = v350.source or "Logs",
+                readonly = v350.readonly == true,
+                full = v350.full == true
+            }
+            local v352 = vu81:FindFirstChild("Console"):Clone()
+            v352.Parent = vu197
+            v352.ZIndex = v352.ZIndex + vu119 * 10
+            v352.Size = UDim2.new(1, 0, v351.full and 1 or 0, v351.y)
+            local vu353 = v352:GetChildren()[1]
+            local vu354 = vu353:FindFirstChild("Source")
+            local vu355 = vu353:FindFirstChild("Lines")
+            vu354.ZIndex = vu354.ZIndex + vu119 * 10
+            vu355.ZIndex = vu355.ZIndex + vu119 * 10
+            vu354.TextEditable = not v351.readonly
+            local v356 = next
+            local v357, v358 = vu354:GetChildren()
+            local v359 = {}
+            while true do
+                local v360
+                v358, v360 = v356(v357, v358)
+                if v358 == nil then
+                    break
+                end
+                v360.ZIndex = v360.ZIndex + vu119 * 10 + 1
+            end
+            vu354.Comments.ZIndex = vu354.Comments.ZIndex + 1
+            local vu361 = {
+                "and",
+                "break",
+                "do",
+                "else",
+                "elseif",
+                "end",
+                "false",
+                "for",
+                "function",
+                "goto",
+                "if",
+                "in",
+                "local",
+                "nil",
+                "not",
+                "or",
+                "repeat",
+                "return",
+                "then",
+                "true",
+                "until",
+                "while"
+            }
+            local vu362 = {
+                "getrawmetatable",
+                "newcclosure",
+                "islclosure",
+                "setclipboard",
+                "game",
+                "workspace",
+                "script",
+                "math",
+                "string",
+                "table",
+                "print",
+                "wait",
+                "BrickColor",
+                "Color3",
+                "next",
+                "pairs",
+                "ipairs",
+                "select",
+                "unpack",
+                "Instance",
+                "Vector2",
+                "Vector3",
+                "CFrame",
+                "Ray",
+                "UDim2",
+                "Enum",
+                "assert",
+                "error",
+                "warn",
+                "tick",
+                "loadstring",
+                "_G",
+                "shared",
+                "getfenv",
+                "setfenv",
+                "newproxy",
+                "setmetatable",
+                "getmetatable",
+                "os",
+                "debug",
+                "pcall",
+                "ypcall",
+                "xpcall",
+                "rawequal",
+                "rawset",
+                "rawget",
+                "tonumber",
+                "tostring",
+                "type",
+                "typeof",
+                "_VERSION",
+                "coroutine",
+                "delay",
+                "require",
+                "spawn",
+                "LoadLibrary",
+                "settings",
+                "stats",
+                "time",
+                "UserSettings",
+                "version",
+                "Axes",
+                "ColorSequence",
+                "Faces",
+                "ColorSequenceKeypoint",
+                "NumberRange",
+                "NumberSequence",
+                "NumberSequenceKeypoint",
+                "gcinfo",
+                "elapsedTime",
+                "collectgarbage",
+                "PhysicalProperties",
+                "Rect",
+                "Region3",
+                "Region3int16",
+                "UDim",
+                "Vector2int16",
+                "Vector3int16",
+                "load",
+                "fire",
+                "Fire"
+            }
+            local function vu373(p363, p364)
+                local v365, v366, v367 = pairs(p364)
+                local vu368 = {}
+                local vu369 = {
+                    ["="] = true,
+                    ["."] = true,
+                    [","] = true,
+                    ["("] = true,
+                    [")"] = true,
+                    ["["] = true,
+                    ["]"] = true,
+                    ["{"] = true,
+                    ["}"] = true,
+                    [":"] = true,
+                    ["*"] = true,
+                    ["/"] = true,
+                    ["+"] = true,
+                    ["-"] = true,
+                    ["%"] = true,
+                    [";"] = true,
+                    ["~"] = true
+                }
+                while true do
+                    local v370
+                    v367, v370 = v365(v366, v367)
+                    if v367 == nil then
+                        break
+                    end
+                    vu368[v370] = true
+                end
+                return p363:gsub(".", function(p371)
+                    return vu369[p371] ~= nil and " " or p371
+                end):gsub("%S+", function(p372)
+                    if vu368[p372] == nil then
+                        return (" "):rep(# p372)
+                    else
+                        return p372
+                    end
+                end)
+            end
+            local function vu378(p374)
+                local vu375 = {
+                    ["="] = true,
+                    ["."] = true,
+                    [","] = true,
+                    ["("] = true,
+                    [")"] = true,
+                    ["["] = true,
+                    ["]"] = true,
+                    ["{"] = true,
+                    ["}"] = true,
+                    [":"] = true,
+                    ["*"] = true,
+                    ["/"] = true,
+                    ["+"] = true,
+                    ["-"] = true,
+                    ["%"] = true,
+                    [";"] = true,
+                    ["~"] = true
+                }
+                local vu376 = ""
+                p374:gsub(".", function(p377)
+                    if vu375[p377] == nil then
+                        if p377 == "\n" then
+                            vu376 = vu376 .. "\n"
+                        elseif p377 == "\t" then
+                            vu376 = vu376 .. "\t"
+                        else
+                            vu376 = vu376 .. " "
+                        end
+                    else
+                        vu376 = vu376 .. p377
+                    end
+                end)
+                return vu376
+            end
+            local function vu383(p379)
+                local vu380 = ""
+                local vu381 = false
+                p379:gsub(".", function(p382)
+                    if vu381 ~= false or p382 ~= "\"" then
+                        if vu381 == true and p382 == "\"" then
+                            vu381 = false
+                        end
+                    else
+                        vu381 = true
+                    end
+                    if vu381 ~= false or p382 ~= "\"" then
+                        if p382 == "\n" then
+                            vu380 = vu380 .. "\n"
+                        elseif p382 == "\t" then
+                            vu380 = vu380 .. "\t"
+                        elseif vu381 ~= true then
+                            if vu381 == false then
+                                vu380 = vu380 .. " "
+                            end
+                        else
+                            vu380 = vu380 .. p382
+                        end
+                    else
+                        vu380 = vu380 .. "\""
+                    end
+                end)
+                return vu380
+            end
+            local function vu388(p384)
+                local vu385 = ""
+                local vu386 = false
+                p384:gsub(".", function(p387)
+                    if vu386 ~= false or p387 ~= "[" then
+                        if vu386 == true and p387 == "]" then
+                            vu386 = false
+                        end
+                    else
+                        vu386 = true
+                    end
+                    if vu386 ~= false or p387 ~= "]" then
+                        if p387 == "\n" then
+                            vu385 = vu385 .. "\n"
+                        elseif p387 == "\t" then
+                            vu385 = vu385 .. "\t"
+                        elseif vu386 ~= true then
+                            if vu386 == false then
+                                vu385 = vu385 .. " "
+                            end
+                        else
+                            vu385 = vu385 .. p387
+                        end
+                    else
+                        vu385 = vu385 .. "]"
+                    end
+                end)
+                return vu385
+            end
+            local function vu395(p389)
+                local vu390 = ""
+                p389:gsub("[^\r\n]+", function(pu391)
+                    local vu392 = false
+                    local vu393 = 0
+                    pu391:gsub(".", function(p394)
+                        vu393 = vu393 + 1
+                        if pu391:sub(vu393, vu393 + 1) == "--" then
+                            vu392 = true
+                        end
+                        if vu392 ~= true then
+                            vu390 = vu390 .. " "
+                        else
+                            vu390 = vu390 .. p394
+                        end
+                    end)
+                    vu390 = vu390
+                end)
+                return vu390
+            end
+            local function vu399(p396)
+                local vu397 = ""
+                p396:gsub(".", function(p398)
+                    if tonumber(p398) == nil then
+                        if p398 == "\n" then
+                            vu397 = vu397 .. "\n"
+                        elseif p398 == "\t" then
+                            vu397 = vu397 .. "\t"
+                        else
+                            vu397 = vu397 .. " "
+                        end
+                    else
+                        vu397 = vu397 .. p398
+                    end
+                end)
+                return vu397
+            end
+            local function v407(p400)
+                if p400 == "Text" then
+                    vu354.Text = vu354.Text:gsub("\r", "")
+                    vu354.Text = vu354.Text:gsub("\t", "      ")
+                    local v401 = vu354.Text
+                    vu354.Keywords.Text = vu373(v401, vu361)
+                    vu354.Globals.Text = vu373(v401, vu362)
+                    vu354.RemoteHighlight.Text = vu373(v401, {
+                        "FireServer",
+                        "fireServer",
+                        "InvokeServer",
+                        "invokeServer"
+                    })
+                    vu354.Tokens.Text = vu378(v401)
+                    vu354.Numbers.Text = vu399(v401)
+                    vu354.Strings.Text = vu383(v401)
+                    vu354.Comments.Text = vu395(v401)
+                    local vu402 = 1
+                    v401:gsub("\n", function()
+                        vu402 = vu402 + 1
+                    end)
+                    vu355.Text = ""
+                    local v403 = vu402
+                    for v404 = 1, vu402 do
+                        vu355.Text = vu355.Text .. v404 .. "\n"
+                    end
+                    vu353.CanvasSize = UDim2.new(0, 0, v403 * 0.153846154, 0)
+                end
+                if p400 == "Text" then
+                    vu354.Text = vu354.Text:gsub("\r", "")
+                    vu354.Text = vu354.Text:gsub("\t", "      ")
+                    local v405 = vu354.Text
+                    vu354.Info.Text = vu388(v405)
+                    local vu406 = 1
+                    v405:gsub("\n", function()
+                        vu406 = vu406 + 1
+                    end)
+                    vu353.CanvasSize = UDim2.new(0, 0, vu406 * 0.153846154, 0)
+                end
+            end
+            if v351.source ~= "Lua" then
+                if v351.source == "Logs" then
+                    vu355.Visible = false
+                    -- highlight_logs placeholder (dummy for compatibility)
+                    local function highlight_logs(_) end
+                    highlight_logs("Text")
+                    vu354.Changed:Connect(highlight_logs)
+                end
+            else
+                v407("Text")
+                vu354.Changed:Connect(v407)
+            end
+            function v359.Set(_, p408)
+                vu354.Text = tostring(p408)
+            end
+            function v359.Get(_)
+                return vu354.Text
+            end
+            function v359.Log(_, p409)
+                vu354.Text = vu354.Text .. "[*] " .. tostring(p409) .. "\n"
+            end
+            return v359, v352
+        end
+        function vu192.AddHorizontalAlignment(_)
+            local v410 = {}
+            local vu411 = vu81:FindFirstChild("HorizontalAlignment"):Clone()
+            vu411.Parent = vu197
+            function v410.AddButton(_, ...)
+                local v412 = {
+                    vu192:AddButton(...)
+                }
+                if typeof(v412[1]) ~= "table" then
+                    local v413 = v412[1]
+                    v413.Parent = vu411
+                    return v413
+                end
+                local v414 = v412[1]
+                local v415 = v412[2]
+                v415.Parent = vu411
+                return v414, v415
+            end
+            return v410, vu411
+        end
+        function vu192.AddFolder(_, p416, p417)
+            local v418 = {}
+            local v419 = tostring(p416 or "New Folder")
+            local vu420 = p417 or pu132.main_color
+            local vu421 = vu81:FindFirstChild("Folder"):Clone()
+            local v422 = vu421
+            local vu423 = vu421.FindFirstChild(v422, "Button")
+            local v424 = vu421
+            local vu425 = vu421.FindFirstChild(v424, "Objects")
+            local v426 = vu423
+            local vu427 = vu423.FindFirstChild(v426, "Toggle")
+            vu421.ZIndex = vu421.ZIndex + vu119 * 10
+            vu423.ZIndex = vu423.ZIndex + vu119 * 10
+            vu425.ZIndex = vu425.ZIndex + vu119 * 10
+            vu427.ZIndex = vu427.ZIndex + vu119 * 10
+            local v428 = vu423
+            local v429 = vu423
+            vu423.GetChildren(v428)[1].ZIndex = vu423.GetChildren(v429)[1].ZIndex + vu119 * 10
+            vu421.Parent = vu197
+            vu423.Text = "        " .. v419
+            spawn(function()
+                while true do
+                    if vu423 and vu423:GetChildren()[1] then
+                        vu423:GetChildren()[1].ImageColor3 = vu420
+                    end
+                    vu79.Heartbeat:Wait()
+                end
+            end)
+            local function vu435()
+                local v430 = next
+                local v431, v432 = vu425:GetChildren()
+                local v433 = 25
+                while true do
+                    local v434
+                    v432, v434 = v430(v431, v432)
+                    if v432 == nil then
+                        break
+                    end
+                    if not v434:IsA("UIListLayout") then
+                        v433 = v433 + v434.AbsoluteSize.Y + 5
+                    end
+                end
+                return v433
+            end
+            local vu436 = false
+            vu423.Activated:Connect(function()
+                if vu436 then
+                    vu87(vu427, {
+                        Rotation = 0
+                    }, pu132.tween_time)
+                    vu425.Visible = false
+                else
+                    vu87(vu427, {
+                        Rotation = 90
+                    }, pu132.tween_time)
+                    vu425.Visible = true
+                end
+                vu436 = not vu436
+            end)
+            spawn(function()
+                while true do
+                    vu87(vu421, {
+                        Size = UDim2.new(1, 0, 0, vu436 and vu435() or 20)
+                    }, pu132.tween_time)
+                    wait()
+                end
+            end)
+            local v437 = next
+            local v438 = vu192
+            local v439 = vu421
+            local vu440 = vu425
+            local v441 = nil
+            while true do
+                local vu442
+                v441, vu442 = v437(v438, v441)
+                if v441 == nil then
+                    break
+                end
+                v418[v441] = function(...)
+                    local v443 = {
+                        vu442(...)
+                    }
+                    if typeof(v443[1]) ~= "table" then
+                        local v444 = v443[1]
+                        v444.Parent = vu440
+                        return v444
+                    end
+                    local v445 = v443[1]
+                    local v446 = v443[2]
+                    v446.Parent = vu440
+                    return v445, v446
+                end
+            end
+            return v418, v439
+        end
+        return vu192, vu197
+    end
+    local v447 = next
+    local v448 = vu134
+    local v449, v450 = vu134.GetDescendants(v448)
+    local v451 = vu134
+    while true do
+        local v452, v453 = v447(v449, v450)
+        if v452 == nil then
+            break
+        end
+        v450 = v452
+        if vu105(v453, "ZIndex") then
+            v453.ZIndex = v453.ZIndex + vu119 * 10
+        end
+    end
+    return v148, v451
+end
+_G.extraantilag = false
+_G.Speed = 1
+_G.Autofarming = false
+_G.BuildSize = 1
+localPlayer = game.Players.LocalPlayer
+playerGui = localPlayer:WaitForChild("PlayerGui")
+playerListFrame = playerGui:WaitForChild("PlayerListGui"):WaitForChild("Frame"):WaitForChild("ScrollingFrame")
+TeamOwner = game.Players.LocalPlayer
+RunService = game:GetService("RunService")
+Players = game:GetService("Players")
+player = Players.LocalPlayer
+totalGoldGained = 0
+initialAmount = 0
+humanoidRootPart = nil
+stages = {
+    "CaveStage1",
+    "CaveStage2",
+    "CaveStage3",
+    "CaveStage4",
+    "CaveStage5",
+    "CaveStage6",
+    "CaveStage7",
+    "CaveStage8",
+    "CaveStage9",
+    "CaveStage10"
+}
+Players = game:GetService("Players")
+LocalPlayer = Players.LocalPlayer
+UserInputService = game:GetService("UserInputService")
+Backpack = LocalPlayer.Backpack
+Character = LocalPlayer.Character
+Data = LocalPlayer.Data
+Blocks = workspace.Blocks
+blockamounts = {}
+prices = {}
+RotationZ = 0
+RotationY = 0
+RotationX = 0
+LocalPlayer = Players.LocalPlayer
+Data = LocalPlayer.Data
+RADIANS_TO_DEGREES = 57.29577951308232
+DEFAULT_BLOCK_SIZE = Vector3.new(2, 2, 2)
+Color3new = Color3.new
+Color3rgb = Color3.fromRGB
+Vector3new = Vector3.new
+CFramenew = CFrame.new
+CFrameAng = CFrame.Angles
+floor = math.floor
+ceil = math.ceil
+rad = math.rad
+split = string.split
+gsub = string.gsub
+find = string.find
+insert = table.insert
+loadstring = loadstring
+unpack = unpack
+SetPrimaryPartCFrame = Instance.new("Model").SetPrimaryPartCFrame
+FindFirstChild = workspace.FindFirstChild
+GetDescendants = workspace.GetDescendants
+GetChildren = workspace.GetChildren
+Clone = workspace.Clone
+ToEulerAnglesXYZ = CFrame.new().ToEulerAnglesXYZ
+ToObjectSpace = CFrame.new().ToObjectSpace
+Redthing = nil
+AutoBuildPreview = nil
+ReplicatedStorage = game:GetService("ReplicatedStorage")
+HttpService = game:GetService("HttpService")
+Players = game:GetService("Players")
+BuildingParts = ReplicatedStorage.BuildingParts
+WorkService = game.Workspace
+TeamColorName = LocalPlayer.TeamColor.Name
+Zone = WorkService[TeamColorName .. "Zone"]
+User = TeamOwner
+Players = game:GetService("Players")
+LocalPlayer = Players.LocalPlayer
+UserInputService = game:GetService("UserInputService")
+Backpack = LocalPlayer.Backpack
+Character = LocalPlayer.Character
+local v454 = not (Backpack:FindFirstChild("BuildingTool") and Backpack.BuildingTool:FindFirstChild("RF")) and Character:FindFirstChild("BuildingTool")
+if v454 then
+    v454 = Character.BuildingTool:FindFirstChild("RF")
+end
+RF_BuildingTool = v454
+local v455 = not (Backpack:FindFirstChild("ScalingTool") and Backpack.ScalingTool:FindFirstChild("RF")) and Character:FindFirstChild("ScalingTool")
+if v455 then
+    v455 = Character.ScalingTool:FindFirstChild("RF")
+end
+RF_ScalingTool = v455
+local v456 = not (Backpack:FindFirstChild("PaintingTool") and Backpack.PaintingTool:FindFirstChild("RF")) and Character:FindFirstChild("PaintingTool")
+if v456 then
+    v456 = Character.PaintingTool:FindFirstChild("RF")
+end
+RF_PaintingTool = v456
+Data = LocalPlayer.Data
+Blocks = workspace.Blocks
+WorkService = game.Workspace
+TeamColorName = LocalPlayer.TeamColor.Name
+Zone = WorkService[TeamColorName .. "Zone"]
+RunService = game:GetService("RunService")
+blocksPerBatch = _G.Speed
+blockCosts = {
+    WoodBlock = 5,
+    SmoothWoodBlock = 5,
+    GlassBlock = 10,
+    StoneBlock = 5.5,
+    FabricBlock = 6,
+    PlasticBlock = 6,
+    GrassBlock = 6,
+    SandBlock = 6,
+    RustedBlock = 6,
+    BouncyBlock = 6,
+    MetalBlock = 6.5,
+    ConcreteBlock = 7,
+    IceBlock = 7,
+    CoalBlock = 7.5,
+    BrickBlock = 7.5,
+    MarbleBlock = 7.5,
+    TitaniumBlock = 8,
+    ObsidianBlock = 8.5
+}
+blockNames = {
+    "BalloonBlock",
+    "BalloonStarBlock",
+    "WoodBlock",
+    "TitaniumBlock",
+    "StoneBlock",
+    "SandBlock",
+    "RustedBlock",
+    "PlasticBlock",
+    "ToyBlock",
+    "ObsidianBlock",
+    "NeonBlock",
+    "MetalBlock",
+    "MarbleBlock",
+    "IceBlock",
+    "GrassBlock",
+    "GoldBlock",
+    "GlassBlock",
+    "BouncyBlock",
+    "ParachuteBlock",
+    "FabricBlock",
+    "ConcreteBlock",
+    "CoalBlock",
+    "CaneBlock",
+    "BrickBlock",
+    "SmoothWoodBlock"
+}
+local function vu462(p457)
+    local v458, v459, v460 = ipairs(game.Players:GetPlayers())
+    while true do
+        local v461
+        v460, v461 = v458(v459, v460)
+        if v460 == nil then
+            break
+        end
+        if v461.DisplayName == p457 then
+            return v461
+        end
+    end
+    return nil
+end
+local function vu471()
+    local v463 = not localPlayer.Team and "No Team" or localPlayer.Team.TeamColor.Name
+    if game.Players:FindFirstChild(localPlayer.Name):FindFirstChild("Settings"):FindFirstChild("ShareBlocks").Value then
+        local v464, v465, v466 = ipairs(playerListFrame:GetChildren())
+        while true do
+            local v467
+            v466, v467 = v464(v465, v466)
+            if v466 == nil then
+                break
+            end
+            local v468 = v467:FindFirstChild("PlayerName")
+            local v469 = v467:FindFirstChild("PlayerRank")
+            if v468 and v469 then
+                local v470 = vu462(v468.Text)
+                if v470 and v469.Image == "rbxassetid://1912631373" and (not v470.Team and "No Team" or v470.Team.TeamColor.Name) == v463 then
+                    TeamOwner = v470.Name
+                    break
+                end
+            end
+        end
+    else
+        TeamOwner = localPlayer.Name
+    end
+    print("Updated TeamOwner: " .. (TeamOwner or "No team owner found"))
+end
+local function vu484()
+    local vu472 = player:WaitForChild("PlayerGui")
+    local v473 = vu472:FindFirstChild("GoldDisplayGui")
+    if v473 then
+        v473:Destroy()
+    end
+    local v474 = Instance.new("ScreenGui")
+    v474.Name = "GoldDisplayGui"
+    v474.DisplayOrder = 999
+    v474.IgnoreGuiInset = true
+    v474.Parent = vu472
+    v474.ResetOnSpawn = false
+    local v475 = Instance.new("Frame")
+    v475.Name = "BlackFrame"
+    v475.Size = UDim2.new(1.5, 0, 1.5, 0)
+    v475.Position = UDim2.new(0, 0, 0, 0)
+    v475.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    v475.BackgroundTransparency = 0
+    v475.ZIndex = 1
+    v475.Parent = v474
+    local v476 = Instance.new("Frame")
+    v476.Name = "BackgroundFrame"
+    v476.Size = UDim2.new(0, 300, 0, 80)
+    v476.Position = UDim2.new(0, 10, 1, - 90)
+    v476.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    v476.BorderSizePixel = 0
+    v476.AnchorPoint = Vector2.new(0, 1)
+    v476.ZIndex = 2
+    v476.Parent = v474
+    local v477 = Instance.new("UICorner")
+    v477.CornerRadius = UDim.new(0, 12)
+    v477.Parent = v476
+    local v478 = Instance.new("ImageLabel")
+    v478.Name = "Shadow"
+    v478.Size = UDim2.new(1, 20, 1, 20)
+    v478.Position = UDim2.new(0, - 10, 0, - 10)
+    v478.BackgroundTransparency = 1
+    v478.Image = "rbxassetid://1316045217"
+    v478.ImageTransparency = 0.5
+    v478.Parent = v476
+    local vu479 = Instance.new("TextLabel")
+    vu479.Name = "GoldGainedLabel"
+    vu479.Size = UDim2.new(1, - 20, 1, - 20)
+    vu479.Position = UDim2.new(0, 10, 0, 10)
+    vu479.BackgroundTransparency = 1
+    vu479.TextColor3 = Color3.fromRGB(255, 215, 0)
+    vu479.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    vu479.TextStrokeTransparency = 0.6
+    vu479.TextSize = 26
+    vu479.Font = Enum.Font.GothamBold
+    vu479.TextXAlignment = Enum.TextXAlignment.Center
+    vu479.TextYAlignment = Enum.TextYAlignment.Center
+    vu479.Text = "Gold Gained: " .. totalGoldGained
+    vu479.ZIndex = 3
+    vu479.Parent = v476
+    local function vu482(p480)
+        local v481 = tonumber(p480) - initialAmount
+        if v481 > 0 then
+            totalGoldGained = totalGoldGained + v481
+            vu479.Text = "Gold Gained: " .. totalGoldGained
+            initialAmount = tonumber(p480)
+        end
+    end
+    RunService.Heartbeat:Connect(function()
+        if _G.Autofarming then
+            local v483 = tonumber(vu472:WaitForChild("GoldGui"):WaitForChild("Frame"):WaitForChild("Amount").Text)
+            if v483 ~= initialAmount then
+                vu482(v483)
+            end
+        end
+    end)
+end
+local function vu488(p485)
+    if _G.Autofarming then
+        local v486 = workspace.BoatStages.NormalStages:FindFirstChild(p485)
+        local v487 = v486 and v486:FindFirstChild("DarknessPart")
+        if v487 then
+            humanoidRootPart.CFrame = v487.CFrame
+        end
+    end
+end
+local function vu491()
+    if _G.Autofarming then
+        local v489 = player.PlayerGui:WaitForChild("GainedGoldGui")
+        repeat
+            task.wait(0.1)
+            workspace:WaitForChild("ClaimRiverResultsGold"):FireServer()
+        until v489:FindFirstChild("GainClone")
+        local v490 = v489:FindFirstChild("GainClone")
+        if v490 then
+            v490:Destroy()
+        end
+    end
+end
+local function vu497()
+    game.Workspace.Gravity = 0
+    local v492, v493, v494 = ipairs(stages)
+    while true do
+        local v495
+        v494, v495 = v492(v493, v494)
+        if v494 == nil then
+            break
+        end
+        if not _G.Autofarming then
+            return
+        end
+        vu488(v495)
+        if v494 < # stages then
+            vu491()
+        end
+    end
+    local v496 = player.Character
+    if v496 then
+        v496 = player.Character:FindFirstChild("Head")
+    end
+    if v496 then
+        v496:Destroy()
+    end
+end
+local function vu499(p498)
+    humanoidRootPart = p498:WaitForChild("HumanoidRootPart")
+    if _G.Autofarming then
+        vu497()
+    end
+end
+function autofarm()
+    if _G.Autofarming then
+        vu484()
+        player.CharacterAdded:Connect(vu499)
+        if player.Character then
+            vu499(player.Character)
+        end
+    else
+        RunService.Heartbeat:Disconnect()
+        game.Workspace.Gravity = 196.2
+        local v500 = player:WaitForChild("PlayerGui"):FindFirstChild("GoldDisplayGui")
+        if v500 then
+            v500:Destroy()
+        end
+    end
+end
+if _G.Autofarming == nil then
+    _G.Autofarming = false
+end
+function BetaInstantLoad()
+    local vu501 = false
+    vu471()
+    local vu502 = {}
+    local function v503()
+        if _G.extraantilag ~= true then
+            vu1:Notify({
+                Title = "Anti Lag is Set to false",
+                Description = "Build will start shortly"
+            }, {
+                OutlineColor = Color3.fromRGB(200, 44, 44),
+                Time = 5,
+                Type = "image"
+            }, {
+                Image = "http://www.roblox.com/asset/?id=6023426923",
+                ImageColor = Color3.fromRGB(255, 84, 84)
+            })
+        else
+            vu1:Notify({
+                Title = "Anti Lag Set to true",
+                Description = "I hope you knew what you where doing dummy"
+            }, {
+                OutlineColor = Color3.fromRGB(200, 44, 44),
+                Time = 5,
+                Type = "image"
+            }, {
+                Image = "http://www.roblox.com/asset/?id=6023426923",
+                ImageColor = Color3.fromRGB(255, 84, 84)
+            })
+        end
+    end
+    task.spawn(v503)
+    local vu504 = TeamOwner
+    if not vu501 then
+        local vu505 = {}
+        local function vu516()
+            vu505 = {}
+            local v506 = workspace.BuildPreview
+            if v506 then
+                local v507, v508, v509 = pairs(v506:GetChildren())
+                while true do
+                    local v510
+                    v509, v510 = v507(v508, v509)
+                    if v509 == nil then
+                        break
+                    end
+                    local v511, v512, v513 = pairs(v510:GetChildren())
+                    while true do
+                        local v514
+                        v513, v514 = v511(v512, v513)
+                        if v513 == nil then
+                            break
+                        end
+                        if v514.Name == "PPart" and v514.Parent then
+                            local v515 = v514.Color
+                            table.insert(vu505, {
+                                ParentName = v514.Parent.Name,
+                                CFrame = v514.CFrame,
+                                Size = v514.Size,
+                                Color = v515
+                            })
+                            table.insert(vu502, v514)
+                        end
+                    end
+                end
+            end
+        end
+        local function v528()
+            local v517 = game:GetService("Workspace")
+            local v518 = v517:FindFirstChild("BuildPreview")
+            if v518 and # v518:GetChildren() == 0 then
+                vu1:Notify({
+                    Title = "ERROR",
+                    Description = "Failed to load you need a preview"
+                }, {
+                    OutlineColor = Color3.fromRGB(200, 44, 44),
+                    Time = 5,
+                    Type = "image"
+                }, {
+                    Image = "http://www.roblox.com/asset/?id=6023426923",
+                    ImageColor = Color3.fromRGB(255, 84, 84)
+                })
+                vu501 = true
+            else
+                if v518 and v517.BuildPreview then
+                    local v519, v520, v521 = pairs(v518:GetChildren())
+                    while true do
+                        local v522
+                        v521, v522 = v519(v520, v521)
+                        if v521 == nil then
+                            break
+                        end
+                        v522.Parent = v517.BuildPreview
+                    end
+                end
+                vu516()
+                local v523 = v517.BuildPreview
+                if v523 then
+                    local v524, v525, v526 = pairs(v523:GetDescendants())
+                    while true do
+                        local v527
+                        v526, v527 = v524(v525, v526)
+                        if v526 == nil then
+                            break
+                        end
+                        v527:Destroy()
+                    end
+                end
+            end
+        end
+        local function vu532(p529, p530, p531)
+            RF_BuildingTool:InvokeServer(unpack({
+                [1] = p529,
+                [2] = p530,
+                [5] = true,
+                [6] = p531,
+                [7] = false
+            }))
+        end
+        local function vu536(p533, p534, p535)
+            RF_ScalingTool:InvokeServer(unpack({
+                p533,
+                p534,
+                p535
+            }))
+        end
+        local function vu538(p537)
+            RF_PaintingTool:InvokeServer(unpack({
+                p537
+            }))
+        end
+        local function vu540(p539)
+            p539.Name = nil
+        end
+        local function vu547(p541, p542)
+            local v543 = p541.ParentName
+            local v544 = Data[v543].Value
+            local v545 = 250 + p542 * 1
+            local v546
+            if string.find(v543:lower(), "block") then
+                v546 = Zone.CFrame * CFrame.new(0, v545, 0)
+            else
+                v546 = p541.CFrame
+            end
+            vu532(p541.ParentName, v544, v546)
+        end
+        local function vu554(p548, p549)
+            local v550 = p548.ParentName
+            local v551 = Data
+            local v552 = Blocks
+            local _ = v551[v550].Value
+            local v553 = v552[vu504]:FindFirstChild(p548.ParentName)
+            if v553 then
+                vu540(v553, p548.ParentName .. tostring(p549))
+                vu536(v553, p548.Size, p548.CFrame)
+                vu538({
+                    {
+                        v553,
+                        p548.Color
+                    }
+                })
+                if _G.extraantilag then
+                    v553:Destroy()
+                end
+            end
+        end
+        local function vu560()
+            local v555 = Blocks[vu504]:GetDescendants()
+            local v556, v557, v558 = ipairs(v555)
+            while true do
+                local v559
+                v558, v559 = v556(v557, v558)
+                if v558 == nil then
+                    break
+                end
+                v559.Name = "thisblockisofflimits"
+            end
+        end
+        local function v567()
+            if not vu501 then
+                vu560()
+                local v561 = # vu505
+                local v562 = 1
+                while v562 <= v561 do
+                    for v563 = v562, math.min(v562 + blocksPerBatch - 1, v561) do
+                        local vu564 = v563
+                        local vu565 = vu505[vu564]
+                        task.spawn(function()
+                            vu547(vu565, vu564)
+                            vu554(vu565, vu564 - 1)
+                            local v566 = Blocks[vu504]:FindFirstChild(vu565.ParentName)
+                            if v566 then
+                                vu538({
+                                    {
+                                        v566,
+                                        vu565.Color
+                                    }
+                                })
+                            end
+                        end)
+                    end
+                    v562 = v562 + blocksPerBatch
+                    RunService.Heartbeat:Wait()
+                end
+                vu505 = {}
+                vu1:Notify({
+                    Title = "Please wait",
+                    Description = "The Build Will be Loading And Touching Anything Might Break it"
+                }, {
+                    OutlineColor = Color3.fromRGB(255, 33, 33),
+                    Time = 5,
+                    Type = "image"
+                }, {
+                    Image = "http://www.roblox.com/asset/?id=6023426923",
+                    ImageColor = Color3.fromRGB(255, 84, 84)
+                })
+            end
+        end
+        v528()
+        if not vu501 then
+            vu1:Notify({
+                Title = "Loading........",
+                Description = "Please wait :3"
+            }, {
+                OutlineColor = Color3.fromRGB(200, 44, 44),
+                Time = 5,
+                Type = "image"
+            }, {
+                Image = "http://www.roblox.com/asset/?id=6023426923",
+                ImageColor = Color3.fromRGB(255, 84, 84)
+            })
+            v567()
+        end
+    end
+end
+function BetaInstantLoad1()
+    vu471()
+    _G.extraantilag = false
+    _G.Speed = 15
+    local vu568 = false
+    local function v569()
+        if _G.extraantilag ~= true then
+            vu1:Notify({
+                Title = "Anti Lag is Set to false",
+                Description = "Build will start shortly"
+            }, {
+                OutlineColor = Color3.fromRGB(200, 44, 44),
+                Time = 5,
+                Type = "image"
+            }, {
+                Image = "http://www.roblox.com/asset/?id=6023426923",
+                ImageColor = Color3.fromRGB(255, 84, 84)
+            })
+        else
+            vu1:Notify({
+                Title = "Anti Lag Set to true",
+                Description = "I hope you knew what you where doing dummy"
+            }, {
+                OutlineColor = Color3.fromRGB(200, 44, 44),
+                Time = 5,
+                Type = "image"
+            }, {
+                Image = "http://www.roblox.com/asset/?id=6023426923",
+                ImageColor = Color3.fromRGB(255, 84, 84)
+            })
+        end
+    end
+    task.spawn(v569)
+    local vu570 = TeamOwner
+    if not vu568 then
+        local vu571 = {}
+        local function vu578()
+            vu571 = {}
+            local v572 = Blocks:FindFirstChild(vu570)
+            if v572 then
+                local v573, v574, v575 = pairs(v572:GetChildren())
+                while true do
+                    local v576
+                    v575, v576 = v573(v574, v575)
+                    if v575 == nil then
+                        break
+                    end
+                    if v576 then
+                        local v577 = v576.Color
+                        table.insert(vu571, {
+                            ParentName = v576.Name,
+                            CFrame = v576.CFrame,
+                            Size = v576.Size,
+                            Color = v577
+                        })
+                    end
+                end
+            end
+        end
+        local function v591()
+            local v579 = game:GetService("Workspace")
+            local v580 = v579:FindFirstChild("BuildPreview")
+            if v580 and # v580:GetChildren() == 0 then
+                vu1:Notify({
+                    Title = "ERROR",
+                    Description = "You need a preview loaded before using this"
+                }, {
+                    OutlineColor = Color3.fromRGB(200, 44, 44),
+                    Time = 5,
+                    Type = "image"
+                }, {
+                    Image = "http://www.roblox.com/asset/?id=6023426923",
+                    ImageColor = Color3.fromRGB(255, 84, 84)
+                })
+                vu568 = true
+            else
+                if v580 then
+                    local v581 = v579.Blocks:FindFirstChild(vu570)
+                    if v581 then
+                        local v582, v583, v584 = pairs(v580:GetChildren())
+                        while true do
+                            local v585
+                            v584, v585 = v582(v583, v584)
+                            if v584 == nil then
+                                break
+                            end
+                            v585.Parent = v581
+                        end
+                    end
+                end
+                vu578()
+                local v586 = v579.Blocks:FindFirstChild(vu570)
+                if v586 then
+                    local v587, v588, v589 = pairs(v586:GetDescendants())
+                    while true do
+                        local v590
+                        v589, v590 = v587(v588, v589)
+                        if v589 == nil then
+                            break
+                        end
+                        v590:Destroy()
+                    end
+                end
+            end
+        end
+        local function vu595(p592, p593, p594)
+            RF_BuildingTool:InvokeServer(unpack({
+                [1] = p592,
+                [2] = p593,
+                [5] = true,
+                [6] = p594,
+                [7] = false
+            }))
+        end
+        local function vu599(p596, p597, p598)
+            RF_ScalingTool:InvokeServer(unpack({
+                p596,
+                p597,
+                p598
+            }))
+        end
+        local function vu601(p600)
+            RF_PaintingTool:InvokeServer(unpack({
+                p600
+            }))
+        end
+        local function vu603(p602)
+            p602.Name = nil
+        end
+        local function vu611(p604, p605)
+            local v606 = Data
+            local v607 = p604.ParentName
+            local v608 = v606[v607].Value
+            local v609 = 250 + p605 * 1
+            local v610
+            if string.find(v607:lower(), "block") then
+                v610 = Zone.CFrame * CFrame.new(0, v609, 0)
+            else
+                v610 = p604.CFrame
+            end
+            vu595(p604.ParentName, v608, v610)
+        end
+        local function vu617(p612, p613)
+            local v614 = Data
+            local v615 = Blocks
+            local _ = v614[p612.ParentName].Value
+            local v616 = v615[vu570]:FindFirstChild(p612.ParentName)
+            if v616 then
+                vu603(v616, p612.ParentName .. tostring(p613))
+                vu599(v616, p612.Size, p612.CFrame)
+                vu601({
+                    {
+                        v616,
+                        p612.Color
+                    }
+                })
+                if _G.extraantilag then
+                    v616:Destroy()
+                end
+            end
+        end
+        local vu618 = game:GetService("RunService")
+        local vu619 = _G.Speed
+        local function v626()
+            if not vu568 then
+                local v620 = # vu571
+                local v621 = 1
+                while v621 <= v620 do
+                    for v622 = v621, math.min(v621 + vu619 - 1, v620) do
+                        local vu623 = v622
+                        local vu624 = vu571[vu623]
+                        task.spawn(function()
+                            vu611(vu624, vu623)
+                            vu617(vu624, vu623 - 1)
+                            local v625 = Blocks[vu570]:FindFirstChild(vu624.ParentName)
+                            if v625 then
+                                vu601({
+                                    {
+                                        v625,
+                                        vu624.Color
+                                    }
+                                })
+                            end
+                        end)
+                    end
+                    v621 = v621 + vu619
+                    vu618.Heartbeat:Wait()
+                end
+                vu571 = {}
+                vu1:Notify({
+                    Title = "Success",
+                    Description = "Your build has been successfully loaded you may now save"
+                }, {
+                    OutlineColor = Color3.fromRGB(200, 44, 44),
+                    Time = 5,
+                    Type = "image"
+                }, {
+                    Image = "http://www.roblox.com/asset/?id=6023426923",
+                    ImageColor = Color3.fromRGB(255, 84, 84)
+                })
+            end
+        end
+        v591()
+        if not vu568 then
+            vu1:Notify({
+                Title = "Loading.......",
+                Description = "Build will start shortly"
+            }, {
+                OutlineColor = Color3.fromRGB(200, 44, 44),
+                Time = 5,
+                Type = "image"
+            }, {
+                Image = "http://www.roblox.com/asset/?id=6023426923",
+                ImageColor = Color3.fromRGB(255, 84, 84)
+            })
+            v626()
+        end
+    end
+end
+if not isfolder("FileStorage/") then
+    makefolder("FileStorage/")
+end
+local vu627 = {
+    magenta = workspace.MagentaZone,
+    yellow = workspace["New YellerZone"],
+    black = workspace.BlackZone,
+    white = workspace.WhiteZone,
+    green = workspace.CamoZone,
+    blue = workspace["Really blueZone"],
+    red = workspace["Really redZone"]
+}
+if workspace:FindFirstChild("BuildPreview") then
+    AutoBuildPreview = workspace.BuildPreview
+else
+    AutoBuildPreview = Instance.new("Model")
+    AutoBuildPreview.Name = "BuildPreview"
+    AutoBuildPreview.Parent = workspace
+end
+if workspace:FindFirstChild("BuildPreview"):FindFirstChild("BuildPreviewHighlight") then
+    Redthing = workspace.BuildPreview.BuildPreviewHighlight
+else
+    Redthing = Instance.new("Highlight")
+    Redthing.Name = "BuildPreviewHighlight"
+    Redthing.Parent = workspace.BuildPreview or AutoBuildPreview
+    Redthing.FillColor = Color3.fromRGB(100, 0, 0)
+    Redthing.OutlineColor = Color3.fromRGB(0, 0, 0)
+end
+local vu628 = 16777216
+local vu629 = 65536
+local vu630 = 256;
+(function(pu631)
+    local vu632 = setmetatable({}, {
+        __mode = "v"
+    })
+    return function(p633)
+        local v634 = vu632[p633] or pu631(p633)
+        vu632[p633] = v634
+        return v634
+    end
+end)(function(p635)
+    local v636 = floor(p635 / vu628)
+    local v637 = floor((p635 - v636 * vu628) / vu629)
+    local v638 = floor((p635 - v636 * vu628 - v637 * vu629) / vu630)
+    return {
+        Color = Color3rgb(v636, v637, v638),
+        Alpha = floor((p635 - v636 * vu628 - v637 * vu629 - v638 * vu630) / 1)
+    }
+end)
+function AnglesString(p639)
+    local v640 = split(p639, ",")
+    return CFrameAng(rad(v640[1]), rad(v640[2]), rad(v640[3]))
+end
+function String(p641)
+    return gsub(tostring(p641), " ", "")
+end
+function Raw(p642)
+    return unpack(split(p642, ","))
+end
+function Floor(p643, p644)
+    return floor(p643 * 10 ^ p644 + 0.5) / 10 ^ p644
+end
+function GetStringAngles(p645)
+    local v646, v647, v648 = ToEulerAnglesXYZ(p645)
+    local v649 = v646 * RADIANS_TO_DEGREES
+    local v650 = v647 * RADIANS_TO_DEGREES
+    local v651 = v648 * RADIANS_TO_DEGREES
+    return Floor(v649, 5) .. "," .. Floor(v650, 5) .. "," .. Floor(v651, 5)
+end
+function GetAngles(p652)
+    local v653, v654, v655 = ToEulerAnglesXYZ(p652)
+    return CFrameAng(v653, v654, v655)
+end
+function GetTeam()
+    return tostring(LocalPlayer.Team)
+end
+function GetPlot()
+    return vu627[tostring(LocalPlayer.Team)]
+end
+function GetTeamPlayers(p656)
+    local v657, v658, v659 = ipairs(Players:GetPlayers())
+    local v660 = {}
+    while true do
+        local v661
+        v659, v661 = v657(v658, v659)
+        if v659 == nil then
+            break
+        end
+        if tostring(v661.Team) == p656 then
+            table.insert(v660, v661.Name)
+        end
+    end
+    return v660
+end
+function GetBlocks(p662)
+    local v663 = GetTeamPlayers(p662)
+    local v664, v665, v666 = ipairs(v663)
+    local v667 = {}
+    while true do
+        local v668
+        v666, v668 = v664(v665, v666)
+        if v666 == nil then
+            break
+        end
+        local v669 = workspace.Blocks:FindFirstChild(v668)
+        if v669 then
+            local v670, v671, v672 = ipairs(v669:GetChildren())
+            while true do
+                local v673
+                v672, v673 = v670(v671, v672)
+                if v672 == nil then
+                    break
+                end
+                if v673:FindFirstChild("Health") then
+                    table.insert(v667, v673)
+                end
+            end
+        end
+    end
+    return v667
+end
+function GetTeamBlocks(p674)
+    return GetBlocks(p674)
+end
+function GetPlayerBlocks(p675)
+    return game.workspace.Blocks:FindFirstChild(p675):GetChildren()
+end
+function GetPreviewBlocks()
+    local v676 = next
+    local v677, v678 = GetChildren(AutoBuildPreview)
+    local v679 = {}
+    while true do
+        local v680
+        v678, v680 = v676(v677, v678)
+        if v678 == nil then
+            break
+        end
+        insert(v679, v680)
+    end
+    return v679
+end
+function GetTool(p681)
+    local v682 = not (FindFirstChild(LocalPlayer.Backpack, p681) and LocalPlayer.Backpack[p681].RF) and FindFirstChild(LocalPlayer.Character, p681)
+    if v682 then
+        v682 = LocalPlayer.Character[p681].RF
+    end
+    return v682
+end
+function Encode(p683, p684)
+    local v685 = p684 and vu627[p684] or GetPlot()
+    local v686, v687, v688 = ipairs(p683)
+    local v689 = {}
+    while true do
+        local v690
+        v688, v690 = v686(v687, v688)
+        if v688 == nil then
+            break
+        end
+        local v691 = v690.Name
+        local v692 = v690.PPart
+        if not v689[v691] then
+            v689[v691] = {}
+        end
+        local v693 = v685.CFrame:ToObjectSpace(v692.CFrame)
+        local v694 = table.insert
+        local v695 = v689[v691]
+        local v696 = {
+            Rotation = GetStringAngles(v693),
+            Position = String(v693.p),
+            ShowShadow = v692.CastShadow or true,
+            CanCollide = v692.CanCollide or true,
+            Anchored = v692.Anchored or true
+        }
+        local v697
+        if v692.Transparency <= 0 then
+            v697 = nil
+        else
+            v697 = v692.Transparency or nil
+        end
+        v696.Transparency = v697
+        local v698
+        if string.find(v691, "Block") and v692.Size ~= Vector3new(2, 2, 2) then
+            v698 = String(v692.Size) or nil
+        else
+            v698 = nil
+        end
+        v696.Size = v698
+        v696.Color = v692.Color ~= BuildingParts[v691].PPart.Color and String(v692.Color) or nil
+        v694(v695, v696)
+    end
+    return HttpService:JSONEncode(v689)
+end
+function Encode1(p699, p700)
+    local v701 = p700 and vu627[p700] or GetPlot()
+    local v702, v703, v704 = ipairs(p699)
+    local v705 = {}
+    while true do
+        local v706
+        v704, v706 = v702(v703, v704)
+        if v704 == nil then
+            break
+        end
+        local v707 = v706.Name
+        local v708 = v706.PPart
+        if not v705[v707] then
+            v705[v707] = {}
+        end
+        local v709 = v701.CFrame:ToObjectSpace(v708.CFrame)
+        local v710 = tonumber(GetStringAngles(v709))
+        local v711 = tonumber(v709.p)
+        local v712
+        if string.find(v707, "Block") and v708.Size ~= Vector3.new(2, 2, 2) then
+            v712 = v708.Size or nil
+        else
+            v712 = nil
+        end
+        local v713 = table.insert
+        local v714 = v705[v707]
+        local v715 = {}
+        if v710 then
+            v710 = string.format("%.3f", v710)
+        end
+        v715.Rotation = v710
+        if v711 then
+            v711 = string.format("%.3f", v711)
+        end
+        v715.Position = v711
+        v715.ShowShadow = v708.CastShadow or true
+        v715.CanCollide = v708.CanCollide or true
+        v715.Anchored = v708.Anchored or true
+        v715.Transparency = v708.Transparency <= 0 and 0 or (v708.Transparency or 0)
+        v715.Size = v712 and string.format("%.3f", v712.x) .. ", " .. string.format("%.3f", v712.y) .. ", " .. string.format("%.3f", v712.z) or nil
+        v715.Color = v708.Color ~= BuildingParts[v707].PPart.Color and tostring(v708.Color) or nil
+        v713(v714, v715)
+    end
+    return HttpService:JSONEncode(v705)
+end
+function Decode(pu716, p717)
+    local vu718 = {}
+    local v719 = p717 or 1
+    if not xpcall(function()
+        vu718 = HttpService:JSONDecode(pu716)
+    end, function()
+        warn("Invalid JSON")
+    end) then
+        return {}
+    end
+    local v720 = next
+    local v721 = vu718
+    local v722 = nil
+    while true do
+        local v723, v724 = v720(vu718, v722)
+        if v723 == nil then
+            break
+        end
+        if FindFirstChild(BuildingParts, v723) then
+            local v725 = next
+            v722 = v723
+            local v726 = nil
+            while true do
+                local v727
+                v726, v727 = v725(v724, v726)
+                if v726 == nil then
+                    break
+                end
+                local v728 = v721[v723][v726]
+                v728.Position = CFramenew(Vector3new(Raw(v727.Position)) * v719)
+                v728.Rotation = AnglesString(v727.Rotation)
+                local v729
+                if v727.Color then
+                    v729 = Color3new(Raw(v727.Color)) or nil
+                else
+                    v729 = nil
+                end
+                v728.Color = v729
+                local v730
+                if v727.Size and v727.Size ~= "2,2,2" then
+                    v730 = Vector3new(Raw(v727.Size)) * v719 or nil
+                else
+                    v730 = nil
+                end
+                v728.Size = v730
+                v721[v723][v726] = v728
+            end
+        else
+            v721[v723] = nil
+            v722 = v723
+        end
+    end
+    return v721
+end
+function Convert(p731)
+    local v732 = game:GetService("HttpService")
+    local v733 = readfile(p731)
+    local v734 = {}
+    if not v733:find("/") then
+        return nil
+    end
+    GetPlot()
+    local v735 = next
+    local v736, v737 = v733:split("/")
+    while true do
+        local v738
+        v737, v738 = v735(v736, v737)
+        if v737 == nil then
+            break
+        end
+        local v739 = v738:split(":")
+        if # v739 == 5 and FindFirstChild(BuildingParts, v739[5]) then
+            if not v734[v739[5] ] then
+                v734[v739[5] ] = {}
+            end
+            local v740 = CFramenew(Raw(v739[1])) * AnglesString(v739[2])
+            local v741 = ToObjectSpace(CFramenew(0, - 17.9999924, 0), v740)
+            local v742 = v739[7] == "true" and true or false
+            local v743 = v739[8] == "true" and true or false
+            local v744 = table.insert
+            local v745 = v734[v739[5] ]
+            local v746 = {}
+            local v747
+            if v739[3] == "-" then
+                v747 = nil
+            else
+                v747 = v739[3] or nil
+            end
+            v746.Color = v747
+            local v748
+            if v739[4] == "-" then
+                v748 = nil
+            else
+                v748 = v739[4] or nil
+            end
+            v746.Size = v748
+            v746.Position = String(v741.p)
+            v746.Rotation = GetStringAngles(v741)
+            v746.Transparency = v739[6] and tonumber(v739[6]) or nil
+            v746.ShowShadow = v742
+            v746.CanCollide = v743
+            v746.Anchored = true
+            v744(v745, v746)
+        end
+    end
+    return v732:JSONEncode(v734)
+end
+function LoadFile(p749, p750, p751)
+    local v752
+    if # GetChildren(AutoBuildPreview) <= 0 then
+        local v753 = Convert(p749) or readfile(p749)
+        v752 = Decode(v753, p750)
+    else
+        local v754 = GetPreviewBlocks()
+        local v755 = Encode(v754, GetTeam())
+        v752 = Decode(v755, p750)
+    end
+    LoadBlocks(v752, p751)
+end
+function LoadBlocks(p756, p757)
+    local v758 = p757 and vu627[p757] or GetPlot()
+    local v759 = GetTool("BuildingTool")
+    local v760 = GetTool("ScalingTool")
+    local v761 = GetTool("PaintingTool")
+    local v762 = getsenv(v759.Parent.LocalScript).isPartInZone
+    ProgressAmount = 0
+    ProgressUsed = 0
+    local v763 = next
+    local v764 = p756
+    local v765 = nil
+    while true do
+        local v766
+        v765, v766 = v763(p756, v765)
+        if v765 == nil then
+            break
+        end
+        ProgressAmount = ProgressAmount + # v766
+    end
+    local vu767 = {}
+    local vu768 = {}
+    local function v774(p769)
+        p769:WaitForChild("PPart", 1)
+        if not FindFirstChild(p769, "PPart") then
+            return
+        end
+        local v770 = next
+        local v771 = vu767
+        local v772 = nil
+        while true do
+            local v773
+            v772, v773 = v770(v771, v772)
+            if v772 == nil then
+                break
+            end
+            if (p769.PPart.Position - v773.Position).Magnitude < BLOCK_MAGNITUDE then
+                insert(vu768, {
+                    Block = p769,
+                    Data = v773.Data
+                })
+                remove(vu767, v772)
+                ProgressUsed = ProgressUsed + 1
+                break
+            end
+        end
+    end
+    local v775 = workspace.ChildAdded:Connect(v774)
+    local v776 = next
+    local v777 = vu768
+    local v778 = nil
+    while true do
+        local v779, v780 = v776(v764, v778)
+        if v779 == nil then
+            repeat
+                wait()
+            until # vu767 == 0
+            v775:Disconnect()
+            wait(1)
+            ProgressUsed = 0
+            local v781 = next
+            local v782 = v777
+            local v783 = nil
+            while true do
+                local v784
+                v783, v784 = v781(v777, v783)
+                if v783 == nil then
+                    break
+                end
+                if v784.Data.Size then
+                    if SpeedFunct(v783) and not SafeMode then
+                        taskSpawn(InvokeServer, v760, v784.Block, v784.Data.Size, v784.Block.PPart.CFrame)
+                    else
+                        InvokeServer(v760, v784.Block, v784.Data.Size, v784.Block.PPart.CFrame)
+                    end
+                    ProgressUsed = ProgressUsed + 1
+                end
+            end
+            local v785 = next
+            local v786 = nil
+            local v787 = {}
+            while true do
+                local v788
+                v786, v788 = v785(v782, v786)
+                if v786 == nil then
+                    break
+                end
+                if v788.Data.Color then
+                    insert(v787, {
+                        v788.Block,
+                        v788.Data.Color
+                    })
+                end
+            end
+            InvokeServer(v761, v787)
+            wait(1.5)
+            vu1:Notify({
+                Title = "Success",
+                Description = "You may now save your build once its fully finished"
+            }, {
+                OutlineColor = Color3.fromRGB(200, 44, 44),
+                Time = 5,
+                Type = "image"
+            }, {
+                Image = "http://www.roblox.com/asset/?id=6023426923",
+                ImageColor = Color3.fromRGB(255, 84, 84)
+            })
+            return
+        end
+        local v789 = Data[v779].Value
+        local v790 = Data[v779].Used.Value
+        local v791 = next
+        v778 = v779
+        local v792 = nil
+        while true do
+            local v793, v794 = v791(v780, v792)
+            if v793 == nil then
+                break
+            end
+            if v789 - v790 < v793 then
+                warn("Not Enough Blocks For " .. v779)
+                break
+            end
+            local v795 = v758.CFrame * (v794.Position * v794.Rotation)
+            if v762(v795, v758) then
+                if v794.Size or (v794.Color or (v794.Transparency or (v794.Anchored or (v794.CanCollide or v794.ShowShadow)))) then
+                    insert(vu767, {
+                        Position = v795.p,
+                        Data = v794
+                    })
+                end
+                if SafeMode and # vu767 <= 5 then
+                    local v796 = v793
+                    repeat
+                        wait()
+                    until # vu767 <= 5
+                    v792 = v793
+                    v793 = v796
+                else
+                    v792 = v793
+                end
+                if SpeedFunct(v793) then
+                    taskSpawn(InvokeServer, v759, v779, v789, nil, nil, v794.Anchored == nil, 1, v795)
+                end
+            else
+                ProgressAmount = ProgressAmount - 1
+                v792 = v793
+            end
+        end
+    end
+end
+function SavePlot(p797, p798)
+    if p797 and p798 then
+        local v799 = GetTeamBlocks(p798)
+        local v800 = Encode(v799, p798)
+        local v801 = "FileStorage/" .. p797
+        writefile(v801, v800)
+    end
+end
+function SavePlotNEW(p802, p803)
+    if p802 and p803 then
+        local v804 = GetTeamBlocks(p803)
+        local v805 = Encode1(v804, p803)
+        local v806 = "FileStorage/" .. p802
+        writefile(v806, v805)
+    end
+end
+function SavePlot1(p807, p808)
+    if p807 and p808 then
+        local v809 = p808.Team
+        local v810 = GetPlayerBlocks(p808)
+        local v811 = Encode(v810, v809)
+        local v812 = "FileStorage/" .. p807
+        writefile(v812, v811)
+    end
+end
+function applyTeamColorHighlights(p813)
+    local v814 = workspace:FindFirstChild(p813)
+    if v814 then
+        local v815, v816, v817 = ipairs(v814:GetChildren())
+        while true do
+            local v818
+            v817, v818 = v815(v816, v817)
+            if v817 == nil then
+                break
+            end
+            if not v818:IsA("Model") then
+                local v819 = Instance.new("Model")
+                v819.Name = v818.Name
+                v818.Parent = v819
+                v819.Parent = v814
+            end
+        end
+        local v820, v821, v822 = ipairs(v814:GetChildren())
+        local function v824(p823)
+            return {
+                math.floor(p823.R * 255 + 0.5),
+                math.floor(p823.G * 255 + 0.5),
+                math.floor(p823.B * 255 + 0.5)
+            }
+        end
+        local function v828(p825, p826, p827)
+            return Color3.fromRGB(p825, p826, p827)
+        end
+        local function v832(p829, p830)
+            local v831 = Instance.new("Highlight")
+            v831.Name = "Highlight"
+            v831.Parent = p829
+            v831.FillColor = p830
+            v831.OutlineColor = p830
+        end
+        while true do
+            local v833
+            v822, v833 = v820(v821, v822)
+            if v822 == nil then
+                break
+            end
+            if v833:IsA("Model") then
+                local v834 = game:GetService("Players"):FindFirstChild(v833.Name)
+                if v834 and v834.Team then
+                    local v835 = v824(v834.Team.TeamColor.Color)
+                    v832(v833, (v828(v835[1], v835[2], v835[3])))
+                end
+            end
+        end
+    else
+        warn("Blocks not found in workspace")
+    end
+end
+function PreviewFile(p836, p837, p838)
+    if workspace:FindFirstChild("BuildPreview"):FindFirstChild("BuildPreviewHighlight") then
+        Redthing.Parent = workspace.BuildPreview
+    else
+        Redthing = Instance.new("Highlight")
+        Redthing.Name = "BuildPreviewHighlight"
+        Redthing.Parent = workspace.BuildPreview or AutoBuildPreview
+        Redthing.FillColor = Color3.fromRGB(100, 0, 0)
+        Redthing.OutlineColor = Color3.fromRGB(0, 0, 0)
+    end
+    local v839 = Convert(p836) or readfile(p836)
+    local v840 = Decode(v839, p837)
+    local v841 = p838 and vu627[p838] or GetPlot()
+    local v842, v843, v844 = pairs(v840)
+    while true do
+        local v845
+        v844, v845 = v842(v843, v844)
+        if v844 == nil then
+            break
+        end
+        local v846, v847, v848 = pairs(v845)
+        local v849 = v844
+        while true do
+            local v850
+            v848, v850 = v846(v847, v848)
+            if v848 == nil then
+                break
+            end
+            local v851 = Clone(BuildingParts[v849])
+            local v852 = v841.CFrame * (v850.Position * v850.Rotation)
+            SetPrimaryPartCFrame(v851, v852)
+            v851.Health.Value = ""
+            v851.Parent = AutoBuildPreview
+            v851.PPart.Size = v850.Size or v851.PPart.Size
+            v851.PPart.Anchored = true
+            v851.PPart.Transparency = v850.Transparency or 0
+            v851.PPart.CastShadow = v850.ShowShadow or false
+            v851.PPart.CanCollide = v850.CanCollide or true
+            if v850.Color then
+                local v853, v854, v855 = pairs(GetDescendants(v851))
+                while true do
+                    local v856
+                    v855, v856 = v853(v854, v855)
+                    if v855 == nil then
+                        break
+                    end
+                    if v856:IsA("BasePart") then
+                        v856.Color = v850.Color
+                    end
+                end
+            end
+        end
+    end
+end
+local vu857 = Instance.new("Part", AutoBuildPreview)
+vu857.Transparency = 1
+vu857.Anchored = true
+vu857.CanCollide = false
+function reflectVec(p858, p859)
+    return p858 - 2 * (p859 * p858:Dot(p859))
+end
+function ReflectCFrame(p860, p861, _)
+    local v862 = p861.Position
+    local v863 = p861.LookVector
+    local v864 = p860.Position
+    local v865 = v864.X
+    local v866 = v864.Y
+    local v867 = v864.Z
+    local v868 = v862 + reflectVec(Vector3new(v865, v866, v867) - v862, v863)
+    local v869 = p860.XVector
+    local v870 = p860.YVector
+    local v871 = p860.ZVector
+    local v872 = - reflectVec(v869, v863)
+    local v873 = reflectVec(v870, v863)
+    local v874 = reflectVec(v871, v863)
+    return CFramenew(v868.X, v868.Y, v868.Z, v872.X, v873.X, v874.X, v872.Y, v873.Y, v874.Y, v872.Z, v873.Z, v874.Z)
+end
+function MirrorBuild()
+    local v875 = AutoBuildPreview:GetBoundingBox()
+    local v876 = next
+    local v877, v878 = GetChildren(AutoBuildPreview)
+    while true do
+        local v879
+        v878, v879 = v876(v877, v878)
+        if v878 == nil then
+            break
+        end
+        if FindFirstChild(v879, "PPart") then
+            SetPrimaryPartCFrame(v879, ReflectCFrame(v879.PPart.CFrame, v875))
+        end
+    end
+end
+function UpdatePreview(p880)
+    local v881, _ = AutoBuildPreview:GetBoundingBox()
+    local v882 = p880 or Vector3new()
+    local v883
+    if v882 then
+        v883 = CFramenew(v881.Position) or v881
+    else
+        v883 = v881
+    end
+    local v884 = v883 * CFrameAng(rad(RotationX), rad(RotationY), rad(RotationZ)) + v882
+    vu857.CFrame = v881
+    vu857.Parent = AutoBuildPreview
+    AutoBuildPreview.PrimaryPart = vu857
+    SetPrimaryPartCFrame(AutoBuildPreview, v884)
+    vu857.Parent = workspace
+end
+function CenterBuild()
+    print("working")
+    local v885 = team and vu627[team] or GetPlot()
+    local v886, _ = AutoBuildPreview:GetBoundingBox()
+    local v887 = v885.CFrame
+    vu857.CFrame = v886
+    vu857.Parent = AutoBuildPreview
+    AutoBuildPreview.PrimaryPart = vu857
+    local v888 = CFrame.new(0, 100, 0)
+    SetPrimaryPartCFrame(AutoBuildPreview, v887 * v888)
+    vu857.Parent = workspace
+end
+function ClearPreview()
+    AutoBuildPreview:ClearAllChildren()
+end
+local v889 = v120:AddWindow("Basket Babft Gui V4.0.1", {
+    main_Pos = UDim2.new(0, 100, 0, 100),
+    main_color = Color3.fromRGB(230, 24, 24),
+    min_size = Vector2.new(480, 400),
+    can_resize = true,
+    main_text_color = Color3.fromRGB(255, 255, 255)
+})
+local v890 = v120:AddWindow("Block Checker", {
+    main_Pos = UDim2.new(0, 600, 0, 100),
+    main_color = Color3.fromRGB(230, 40, 40),
+    min_size = Vector2.new(250, 400),
+    can_resize = true,
+    main_text_color = Color3.fromRGB(255, 255, 255)
+})
+local v891 = v889:AddTab("Autobuild")
+local v892 = v889:AddTab("Adjusters")
+local v893 = v889:AddTab("Images")
+local v894 = v889:AddTab("Autofarm")
+local v895 = v889:AddTab("Credits")
+local vu896 = v890:AddTab("ListBlocks")
+local vu897 = v890:AddTab("CheckPrice")
+local v898 = v889:AddTab("Extra\'s")
+function ListBuild(p899)
+    vu471()
+    vu1:Notify({
+        Title = "Wait Please",
+        Description = "Big Files may take longer to load it is not broken just wait please :)"
+    }, {
+        OutlineColor = Color3.fromRGB(200, 44, 44),
+        Time = 5,
+        Type = "image"
+    }, {
+        Image = "http://www.roblox.com/asset/?id=6023426923",
+        ImageColor = Color3.fromRGB(255, 84, 84)
+    })
+    local v900 = TeamOwner
+    local v901 = game.Players[v900].Data
+    local v902 = Convert(p899) or readfile(p899)
+    local v903 = Decode(v902, 1)
+    local v904, v905, v906 = pairs(v903)
+    local v907 = {}
+    local v908 = {}
+    while true do
+        local v909, v910 = v904(v905, v906)
+        if v909 == nil then
+            break
+        end
+        local v911, v912, v913 = pairs(v910)
+        v906 = v909
+        local v914 = 0
+        while true do
+            local v915
+            v913, v915 = v911(v912, v913)
+            if v913 == nil then
+                break
+            end
+            if v915.Size and v915.Size ~= DEFAULT_BLOCK_SIZE then
+                v914 = v914 + math.ceil(v915.Size.X * v915.Size.Y * v915.Size.Z / 8 + 0.5)
+            else
+                v914 = v914 + 1
+            end
+        end
+        local v916 = v914 - v901[v909].Value
+        v907[v909] = v914
+        if v916 > 0 then
+            v908[v909] = v916
+        end
+    end
+    local v917, v918, v919 = pairs(blockamounts)
+    while true do
+        local v920
+        v919, v920 = v917(v918, v919)
+        if v919 == nil then
+            break
+        end
+        if v920 and v920.Destroy then
+            v920:Destroy()
+        else
+            print("Warning: Could not destroy item in blockamounts")
+        end
+    end
+    blockamounts = {}
+    local v921, v922, v923 = pairs(v908)
+    while true do
+        local v924
+        v923, v924 = v921(v922, v923)
+        if v923 == nil then
+            break
+        end
+        local v925 = vu896:AddLabel(string.format("%s: Missing %d", v923, v924))
+        table.insert(blockamounts, v925)
+    end
+    local v926, v927, v928 = pairs(v908)
+    local v929 = true
+    while true do
+        local v930
+        v928, v930 = v926(v927, v928)
+        if v928 == nil then
+            break
+        end
+        if v930 > 0 then
+            v929 = false
+            break
+        end
+    end
+    if v929 then
+        local v931 = math.random(1, 10)
+        local v932 = vu896:AddLabel(string.format("You are missing nothing lolz %d", v931))
+        table.insert(blockamounts, v932)
+    end
+end
+function checkprice(p933)
+    vu1:Notify({
+        Title = "Wait Please",
+        Description = "Big Files may take longer to load it is not broken just wait please :)"
+    }, {
+        OutlineColor = Color3.fromRGB(200, 44, 44),
+        Time = 5,
+        Type = "image"
+    }, {
+        Image = "http://www.roblox.com/asset/?id=6023426923",
+        ImageColor = Color3.fromRGB(255, 84, 84)
+    })
+    local v934 = TeamOwner
+    local v935 = game.Players[v934].Data
+    local v936 = Convert(p933) or readfile(p933)
+    local v937 = Decode(v936, 1)
+    local v938, v939, v940 = pairs(v937)
+    local v941 = {}
+    while true do
+        local v942, v943 = v938(v939, v940)
+        if v942 == nil then
+            break
+        end
+        local v944, v945, v946 = pairs(v943)
+        v940 = v942
+        local v947 = 0
+        while true do
+            local v948
+            v946, v948 = v944(v945, v946)
+            if v946 == nil then
+                break
+            end
+            if v948.Size and v948.Size ~= DEFAULT_BLOCK_SIZE then
+                v947 = v947 + math.ceil(v948.Size.X * v948.Size.Y * v948.Size.Z / 8 + 0.5)
+            else
+                v947 = v947 + 1
+            end
+        end
+        local v949 = v947 - v935[v942].Value
+        if v949 > 0 then
+            v941[v942] = v949
+        end
+    end
+    local v950, v951, v952 = pairs(prices)
+    while true do
+        local v953
+        v952, v953 = v950(v951, v952)
+        if v952 == nil then
+            break
+        end
+        if v953 and v953.Destroy then
+            v953:Destroy()
+        else
+            print("Warning: Could not destroy item in prices")
+        end
+    end
+    prices = {}
+    local v954, v955, v956 = pairs(v941)
+    while true do
+        local v957
+        v956, v957 = v954(v955, v956)
+        if v956 == nil then
+            break
+        end
+        local v958 = (blockCosts[v956] or 0) * v957
+        if v958 > 0 then
+            local v959 = vu897:AddLabel(string.format("%s costs %d gold", v956, v958))
+            table.insert(prices, v959)
+        else
+            local v960 = vu897:AddLabel("i guess you have everything lol")
+            table.insert(prices, v960)
+        end
+    end
+end
+function renameFile(p961, p962)
+    local v963 = "FileStorage/" .. p961 .. ".Build"
+    local v964 = "FileStorage/" .. p962 .. ".Build"
+    local v965, v966 = pcall(readfile, v963)
+    if v965 then
+        pcall(writefile, v964, v966)
+        pcall(delfile, v963)
+    else
+        warn("Failed to read the file: " .. v963)
+    end
+end
+SelectFile = nil
+local vu968 = v891:AddDropdown("Build Files", function(p967)
+    SelectFile = string.match(p967, "^[^%s]+")
+    print(SelectFile)
+end)
+local vu969 = {}
+local function vu971(p970)
+    return p970:match("^[%w%s]+$") ~= nil
+end
+local function vu973(p972)
+    if p972 < 1024 then
+        return string.format("%d bytes", p972)
+    elseif p972 < 1048576 then
+        return string.format("%.1f KB", p972 / 1024)
+    elseif p972 < 1073741824 then
+        return string.format("%.1f MB", p972 / 1048576)
+    else
+        return string.format("%.1f GB", p972 / 1073741824)
+    end
+end
+local function vu978(p974)
+    local v975 = 0
+    local v976, v977 = pcall(readfile, p974)
+    if v976 then
+        v975 = v977 and # v977 or v975
+    end
+    return v975
+end
+local function vu981(p979)
+    local v980 = string.match(p979, "([^/\\]+)%.Build$")
+    return v980 and {
+        name = v980,
+        size = vu973((vu978(p979)))
+    } or nil
+end
+local v982 = Instance.new("ScreenGui")
+v982.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+v982.IgnoreGuiInset = true
+local vu983 = Instance.new("Frame")
+vu983.Size = UDim2.new(0, 200, 0, 40)
+vu983.Position = UDim2.new(0, 10, 1, - 50)
+vu983.BackgroundColor3 = Color3.new(0, 0, 0)
+vu983.BackgroundTransparency = 0.3
+vu983.BorderSizePixel = 0
+vu983.Parent = v982
+local v984 = Instance.new("UICorner")
+v984.CornerRadius = UDim.new(0, 10)
+v984.Parent = vu983
+local vu985 = Instance.new("TextLabel")
+vu985.Size = UDim2.new(1, - 20, 1, - 20)
+vu985.Position = UDim2.new(0.5, - 100, 0.5, - 10)
+vu985.BackgroundTransparency = 1
+vu985.TextColor3 = Color3.new(1, 1, 1)
+vu985.TextScaled = true
+vu985.Text = "loading files 0%"
+vu985.Parent = vu983
+local function vu1013()
+    vu983.Visible = true
+    local v986, v987, v988 = ipairs(vu969)
+    while true do
+        local v989
+        v988, v989 = v986(v987, v988)
+        if v988 == nil then
+            break
+        end
+        v989:Remove()
+    end
+    vu969 = {}
+    local v990 = listfiles("FileStorage/") or {}
+    local vu991 = # v990 == 0 and (listfiles("") or {}) or v990
+    local vu992 = {}
+    local vu993 = # vu991
+    local vu994 = 5
+    local vu995 = 0
+    local function vu1000(p996)
+        for v997 = p996, math.min(p996 + vu994 - 1, vu993) do
+            local v998 = vu991[v997]
+            local v999 = string.sub(v998, - 6) == ".Build" and vu981(v998)
+            if v999 then
+                table.insert(vu992, v999)
+            end
+            vu995 = vu995 + 1
+            vu985.Text = "loading files " .. math.floor(vu995 / vu993 * 100) .. "%"
+        end
+    end
+    local function vu1010()
+        table.sort(vu992, function(p1001, p1002)
+            local v1003 = vu971(p1001.name)
+            local v1004 = vu971(p1002.name)
+            if v1003 and not v1004 then
+                return true
+            elseif v1003 or not v1004 then
+                if v1003 and v1004 then
+                    return p1001.name:lower() < p1002.name:lower()
+                else
+                    return p1001.name:lower() < p1002.name:lower()
+                end
+            else
+                return false
+            end
+        end)
+        local v1005, v1006, v1007 = ipairs(vu992)
+        while true do
+            local v1008
+            v1007, v1008 = v1005(v1006, v1007)
+            if v1007 == nil then
+                break
+            end
+            local v1009 = vu968:Add((string.format("%s - %s", v1008.name, v1008.size)))
+            table.insert(vu969, v1009)
+        end
+        vu983.Visible = false
+    end
+    local vu1011 = 1
+    local function vu1012()
+        if vu1011 > vu993 then
+            vu1010()
+        else
+            task.spawn(function()
+                vu1000(vu1011)
+                vu1011 = vu1011 + vu994
+                RunService.Heartbeat:Wait()
+                vu1012()
+            end)
+        end
+    end
+    vu1012()
+end
+task.defer(function()
+    vu1013()
+end)
+v891:AddButton("Refresh Files", Color3.new(1, 0.1, 0.1), function()
+    vu1013()
+    print("Dropdown refreshed")
+end)
+local vu1014 = nil
+local vu1015 = nil
+local v1016 = v891:AddFolder("Save Builds", Color3.new(1, 0.25, 0.25))
+v1016:AddTextBox("File Name", function(p1017)
+    vu1014 = p1017 .. ".Build"
+end, {
+    clear = false
+})
+local v1019 = v1016:AddDropdown("Teams", function(p1018)
+    if p1018 == "My Team" then
+        p1018 = game.Players.LocalPlayer.Team.Name
+    end
+    vu1015 = p1018
+end)
+v1019:Add("My Team")
+v1019:Add("white")
+v1019:Add("blue")
+v1019:Add("green")
+v1019:Add("red")
+v1019:Add("black")
+v1019:Add("yellow")
+v1019:Add("magenta")
+v1016:AddButton("Save To File", Color3.new(0.5, 0, 0), function()
+    SavePlot(vu1014, vu1015)
+    UpdateList()
+end)
+v1016:AddButton("Smaller Save (broke)", Color3.new(0.5, 0, 0), function()
+    SavePlotNEW(vu1014, vu1015)
+    UpdateList()
+end)
+v1016:AddLabel("--------------------------------------------")
+local vu1020 = nil
+local vu1022 = v1016:AddDropdown("Players", function(p1021)
+    vu1020 = p1021
+end)
+function refreshplayers()
+    local v1023, v1024, v1025 = pairs(game.Players:GetPlayers())
+    while true do
+        local v1026
+        v1025, v1026 = v1023(v1024, v1025)
+        if v1025 == nil then
+            break
+        end
+        vu1022:Add(v1026.Name)
+    end
+end
+refreshplayers()
+v1016:AddButton("Update Player List", Color3.new(0.5, 0, 0), function()
+    refreshplayers()
+end)
+v1016:AddButton("Save Player Build", Color3.new(0.5, 0, 0), function()
+    SavePlot1(vu1014, vu1020)
+    UpdateList()
+end)
+local v1027 = v891:AddFolder("File stuff", Color3.new(0.8, 0.4, 0.4))
+v1027:AddLabel("This is in beta")
+local vu1028 = nil
+v1027:AddTextBox("New Name", function(p1029)
+    if p1029 then
+        vu1028 = p1029
+    else
+        vu1:Notify({
+            Title = "Error",
+            Description = "How did you even get this message lmao"
+        }, {
+            OutlineColor = Color3.fromRGB(200, 44, 44),
+            Time = 5,
+            Type = "image"
+        }, {
+            Image = "http://www.roblox.com/asset/?id=6023426923",
+            ImageColor = Color3.fromRGB(255, 84, 84)
+        })
+    end
+end, {
+    clear = false
+})
+v1027:AddButton("Change Name Of Selected File", Color3.new(0.5, 0, 0), function()
+    renameFile(SelectFile, vu1028)
+end)
+v1027:AddLabel("--------------------------------------------")
+v1027:AddButton("Delete Current File", Color3.new(0.5, 0, 0), function()
+    local function vu1031(p1030)
+        vu1:Notify({
+            Title = "Error",
+            Description = p1030
+        }, {
+            OutlineColor = Color3.fromRGB(200, 44, 44),
+            Time = 5,
+            Type = "image"
+        }, {
+            Image = "http://www.roblox.com/asset/?id=6023426923",
+            ImageColor = Color3.fromRGB(255, 84, 84)
+        })
+    end
+    vu1:Notify({
+        Title = "Deleting File",
+        Description = "Are you sure you want to delete this file?"
+    }, {
+        OutlineColor = Color3.fromRGB(200, 44, 44),
+        Time = 15,
+        Type = "option"
+    }, {
+        Image = "http://www.roblox.com/asset/?id=6023426923",
+        ImageColor = Color3.fromRGB(255, 84, 84),
+        Callback = function(p1032)
+            if p1032 == true then
+                if SelectFile then
+                    pcall(delfile, "FileStorage/" .. SelectFile .. ".Build")
+                    pcall(delfile, SelectFile)
+                else
+                    vu1031("No File Selected")
+                end
+            elseif p1032 ~= false then
+                vu1031("An unknown error occurred")
+            end
+        end
+    })
+end)
+v1027:AddLabel("--------------------------------------------")
+v1027:AddButton("ReSave/Update Current File", Color3.new(0.5, 0, 0), function()
+    vu1:Notify({
+        Title = "OverWriting Save",
+        Description = "Are You sure you want to overwrite the current file with the blocks on your plot?"
+    }, {
+        OutlineColor = Color3.fromRGB(200, 44, 44),
+        Time = 15,
+        Type = "option"
+    }, {
+        Image = "http://www.roblox.com/asset/?id=6023426923",
+        ImageColor = Color3.fromRGB(255, 84, 84),
+        Callback = function(p1033)
+            if p1033 == true then
+                if isfile("FileStorage/" .. SelectFile .. ".Build") then
+                    vu1015 = game.Players.LocalPlayer.Team.Name
+                    SavePlot(SelectFile, vu1015)
+                    UpdateList()
+                elseif isfile(SelectFile) then
+                    vu1015 = game.Players.LocalPlayer.Team.Name
+                    SavePlot(SelectFile, vu1015)
+                    UpdateList()
+                end
+            elseif p1033 ~= false then
+                showError("An unknown error occurred")
+            end
+        end
+    })
+end)
+local v1034 = v891:AddFolder("New Builder", Color3.new(0.8, 0.5, 0.5))
+v1034:AddButton("Preview", Color3.new(0.5, 0, 0), function()
+    if not SelectFile or SelectFile == "" then
+        vu1:Notify({
+            Title = "錯誤",
+            Description = "請先在下拉選單選擇一個 Build 檔案！"
+        }, { OutlineColor = Color3.fromRGB(255, 0, 0), Time = 4 })
+        return
+    end
+    local path = "FileStorage/" .. SelectFile .. ".Build"
+    if not isfile(path) and not isfile(SelectFile) then
+        vu1:Notify({
+            Title = "錯誤",
+            Description = "找不到檔案: " .. path
+        }, { OutlineColor = Color3.fromRGB(255, 0, 0), Time = 4 })
+        return
+    end
+    if # AutoBuildPreview:GetChildren() <= 0 then
+        PreviewFile(path, _G.BuildSize or 1)
+    else
+        ClearPreview()
+        PreviewFile(path, _G.BuildSize or 1)
+    end
+    vu1:Notify({
+        Title = "預覽",
+        Description = "預覽已載入到 BuildPreview 模型（紅色高亮）"
+    }, { OutlineColor = Color3.fromRGB(0, 200, 0), Time = 3 })
+end)
+v1034:AddButton("Clear Preview", Color3.new(0.5, 0, 0), function()
+    if # AutoBuildPreview:GetChildren() > 0 then
+        ClearPreview()
+    end
+end)
+local v1035 = vu896
+vu896.AddButton(v1035, "Check Blocks", Color3.new(0.8, 0.15, 0.15), function()
+    if isfile("FileStorage/" .. SelectFile .. ".Build") then
+        print("debug")
+        ListBuild("FileStorage/" .. SelectFile .. ".Build")
+    elseif isfile(SelectFile) then
+        ListBuild(SelectFile)
+    else
+        vu1:Notify({
+            Title = "Error",
+            Description = "Didnt Work owo"
+        }, {
+            OutlineColor = Color3.fromRGB(200, 44, 44),
+            Time = 5,
+            Type = "image"
+        }, {
+            Image = "http://www.roblox.com/asset/?id=6023426923",
+            ImageColor = Color3.fromRGB(255, 84, 84)
+        })
+    end
+end)
+local v1036 = vu897
+vu897.AddButton(v1036, "Missing Blocks Cost (beta)", Color3.new(0.8, 0.2, 0.2), function()
+    if isfile("FileStorage/" .. SelectFile .. ".Build") then
+        print("debug")
+        checkprice("FileStorage/" .. SelectFile .. ".Build")
+    elseif isfile(SelectFile) then
+        checkprice(SelectFile)
+    else
+        vu1:Notify({
+            Title = "Error",
+            Description = "Failed Did you have a build selected.."
+        }, {
+            OutlineColor = Color3.fromRGB(200, 44, 44),
+            Time = 5,
+            Type = "image"
+        }, {
+            Image = "http://www.roblox.com/asset/?id=6023426923",
+            ImageColor = Color3.fromRGB(255, 84, 84)
+        })
+    end
+end)
+v1034:AddLabel("-------------------------------------------")
+v1034:AddSwitch("Extra AntiLag (only use if know how)", function(p1037)
+    _G.extraantilag = p1037
+end):Set(false)
+v1034:AddTextBox("AutoBuild Speed", function(p1038)
+    local v1039 = tonumber(p1038)
+    if v1039 then
+        _G.Speed = v1039
+    else
+        vu1:Notify({
+            Title = "ERROR",
+            Description = "This is not a valid number..."
+        }, {
+            OutlineColor = Color3.fromRGB(200, 44, 44),
+            Time = 5,
+            Type = "image"
+        }, {
+            Image = "http://www.roblox.com/asset/?id=6023426923",
+            ImageColor = Color3.fromRGB(255, 84, 84)
+        })
+    end
+end, {
+    clear = false
+})
+v1034:AddTextBox("AutoBuild Size", function(p1040)
+    local v1041 = tonumber(p1040)
+    if v1041 then
+        _G.BuildSize = v1041 / 100
+    else
+        vu1:Notify({
+            Title = "ERROR",
+            Description = "This is not a valid number..."
+        }, {
+            OutlineColor = Color3.fromRGB(200, 44, 44),
+            Time = 5,
+            Type = "image"
+        }, {
+            Image = "http://www.roblox.com/asset/?id=6023426923",
+            ImageColor = Color3.fromRGB(255, 84, 84)
+        })
+    end
+end, {
+    clear = false
+})
+v1034:AddButton("Load Preview (Auto Build)", Color3.new(0.5, 0, 0), function()
+    if not workspace:FindFirstChild("BuildPreview") or #workspace.BuildPreview:GetChildren() <= 1 then
+        vu1:Notify({
+            Title = "錯誤",
+            Description = "請先點擊上方的 'Preview' 按鈕載入預覽！或確認 BuildPreview 模型有內容"
+        }, { OutlineColor = Color3.fromRGB(255, 0, 0), Time = 5 })
+        return
+    end
+    vu1:Notify({
+        Title = "自動建造",
+        Description = "開始自動放置方塊... 請不要觸碰任何東西直到完成通知"
+    }, { OutlineColor = Color3.fromRGB(200, 44, 44), Time = 4 })
+    
+    local success, err = pcall(BetaInstantLoad)
+    if success then
+        vu1:Notify({
+            Title = "自動建造",
+            Description = "建造程序已啟動！請等待所有方塊放置完成後再儲存"
+        }, { OutlineColor = Color3.fromRGB(0, 200, 0), Time = 5 })
+    else
+        vu1:Notify({
+            Title = "自動建造失敗",
+            Description = "錯誤: " .. tostring(err) .. " | 試試調整 Speed 或檢查 Team/工具"
+        }, { OutlineColor = Color3.fromRGB(255, 0, 0), Time = 6 })
+    end
+end)
+local vu1042 = 1
+v892:AddButton("Center On Plot (Buggy)", Color3.new(0.8, 0.1, 0.1), function()
+    CenterBuild()
+end)
+local v1043 = v892:AddFolder("Position Offset")
+v1043:AddTextBox("Move Multiplier", function(p1044)
+    vu1042 = p1044
+end, {
+    clear = false
+})
+v1043:AddButton("Move Up", Color3.new(0.8, 0.1, 0.1), function()
+    UpdatePreview(Vector3new(0, vu1042, 0))
+end)
+v1043:AddButton("Move Down", Color3.new(0.8, 0.1, 0.1), function()
+    UpdatePreview(Vector3new(0, - vu1042, 0))
+end)
+v1043:AddButton("Move Left", Color3.new(0.8, 0.1, 0.1), function()
+    UpdatePreview(Vector3new(vu1042, 0, 0))
+end)
+v1043:AddButton("Move Right", Color3.new(0.8, 0.1, 0.1), function()
+    UpdatePreview(Vector3new(- vu1042, 0, 0))
+end)
+v1043:AddButton("Move Forwards", Color3.new(0.8, 0.1, 0.1), function()
+    UpdatePreview(Vector3new(0, 0, vu1042))
+end)
+v1043:AddButton("Move Backwards", Color3.new(0.8, 0.1, 0.1), function()
+    UpdatePreview(Vector3new(0, 0, - vu1042))
+end)
+local v1045 = v892:AddFolder("Rotation Offset")
+v1045:AddSlider("X", function(p1046)
+    RotationX = p1046
+    UpdatePreview()
+end, {
+    min = 0,
+    max = 360
+})
+v1045:AddSlider("Y", function(p1047)
+    RotationY = p1047
+    UpdatePreview()
+end, {
+    min = 0,
+    max = 360
+})
+v1045:AddSlider("Z", function(p1048)
+    RotationZ = p1048
+    UpdatePreview()
+end, {
+    min = 0,
+    max = 360
+})
+v894:AddLabel("Autofarm v1 is the fastest atm will be adding more methods soon")
+v894:AddSwitch("Autofarm v1", function(p1049)
+    _G.Autofarming = p1049
+    autofarm()
+end):Set(false)
+v895:AddLabel("As always thanks so much for using my script")
+v895:AddLabel("Join my discord!!! if you want support or updates and new scripts")
+v895:AddLabel("\n")
+v895:AddLabel("Discord Link can be copied by clicking the below button")
+v895:AddButton("Click me :3", Color3.new(0.8, 0.1, 0.1), function()
+    (function(p1050)
+        setclipboard(p1050)
+    end)("https://discord.gg/GERenCYj6g")
+end)
+game:GetService("HttpService")
+game:GetService("RunService")
+local vu1051 = Vector2.new(80, 80)
+local vu1052 = game.Players.LocalPlayer
+v893:AddLabel("NovaImageLoader:")
+v893:AddLabel("Image resolution is limited to 320x320")
+_G.ImageBlock = "PlasticBlock"
+_G.ImageSize = Vector3.new(2, 2, 2)
+local vu1053 = nil
+local vu1054 = _G.ImageBlock
+v893:AddTextBox("Image Link", function(p1055)
+    local v1056 = game:GetService("Workspace")
+    local vu1057 = game:GetService("HttpService")
+    local vu1058 = game:GetService("RunService")
+    if p1055 then
+        local vu1059 = v1056[vu1052.TeamColor.Name .. "Zone"]
+        local vu1060 = "https://novakool.pythonanywhere.com/?URL=" .. p1055 .. "&SizeX=" .. vu1051.X .. "&SizeY=" .. vu1051.Y
+        local v1081, _ = pcall(function()
+            local v1061 = vu1057:JSONDecode(game:HttpGet(vu1060))
+            local v1062 = v1061.Data
+            local v1063 = Vector2.new(v1061.Size[1], v1061.Size[2])
+            local _ = v1063.X / v1063.Y
+            local v1064 = math.max(vu1051.X, vu1051.Y)
+            local v1065 = _G.ImageSize
+            local v1066 = math.ceil(v1063.X / v1064 * vu1051.X)
+            local v1067 = math.ceil(v1063.Y / v1064 * vu1051.Y)
+            local v1068 = Vector2.new(v1066, v1067) / 2
+            local v1069 = v1068.Y + 10
+            local v1070, v1071, v1072 = pairs(game.workspace.BuildPreview:GetChildren())
+            local v1073 = 1
+            while true do
+                local v1074
+                v1072, v1074 = v1070(v1071, v1072)
+                if v1072 == nil then
+                    break
+                end
+                if v1074:IsA("Highlight") == false then
+                    v1074:Destroy()
+                end
+            end
+            for v1075 = - v1068.Y + 1, v1068.Y do
+                local _ = v1075
+                for v1076 = - v1068.X + 1, v1068.X do
+                    local v1077 = vu1059.CFrame + Vector3.new(v1076 * v1065.X, - v1075 * v1065.Y + v1069, 0)
+                    local v1078 = Instance.new("Part")
+                    local v1079 = v1062[v1073]
+                    if v1079 then
+                        local v1080 = Color3.fromRGB(v1079[1], v1079[2], v1079[3])
+                        vu1053 = vu1054
+                        v1078.Parent = game.workspace.BuildPreview
+                        v1078.Name = vu1053
+                        v1078.CFrame = v1077
+                        v1078.Size = v1065
+                        v1078.Anchored = true
+                        v1078.Color = v1080
+                    end
+                    if v1073 % 100 == 0 then
+                        vu1058.Heartbeat:Wait()
+                    end
+                    v1073 = v1073 + 1
+                end
+            end
+        end)
+        if v1081 then
+            vu1:Notify({
+                Title = "NovaImageLoader",
+                Description = "Image had loaded/Is loading"
+            }, {
+                OutlineColor = Color3.fromRGB(200, 44, 44),
+                Time = 5,
+                Type = "image"
+            }, {
+                Image = "http://www.roblox.com/asset/?id=6023426923",
+                ImageColor = Color3.fromRGB(255, 84, 84)
+            })
+        else
+            vu1:Notify({
+                Title = "ERROR",
+                Description = "Did you make sure a image is loaded?"
+            }, {
+                OutlineColor = Color3.fromRGB(200, 44, 44),
+                Time = 5,
+                Type = "image"
+            }, {
+                Image = "http://www.roblox.com/asset/?id=6023426923",
+                ImageColor = Color3.fromRGB(255, 84, 84)
+            })
+        end
+    end
+end, {
+    clear = false
+})
+v893:AddLabel("--- Extra Settings ---")
+local _ = 3
+v893:AddTextBox("Image resolution", function(p1082)
+    local v1083 = p1082:gsub(" ", ""):split("x")
+    local v1084 = tonumber(v1083[1])
+    local v1085 = tonumber(v1083[2])
+    if v1084 and v1085 then
+        local v1086 = math.clamp(v1084, 10, 320)
+        local v1087 = math.clamp(v1085, 10, 320)
+        vu1051 = Vector2.new(v1086, v1087)
+        vu1:Notify({
+            Title = "NovaImageLoader",
+            Description = "The ImageResolution has been set to " .. v1086 .. "x" .. v1086
+        }, {
+            OutlineColor = Color3.fromRGB(200, 44, 44),
+            Time = 5,
+            Type = "image"
+        }, {
+            Image = "http://www.roblox.com/asset/?id=6023426923",
+            ImageColor = Color3.fromRGB(255, 84, 84)
+        })
+    else
+        vu1:Notify({
+            Title = "ERROR",
+            Description = "This is not a valid image resolution the limit is 320x320"
+        }, {
+            OutlineColor = Color3.fromRGB(200, 44, 44),
+            Time = 5,
+            Type = "image"
+        }, {
+            Image = "http://www.roblox.com/asset/?id=6023426923",
+            ImageColor = Color3.fromRGB(255, 84, 84)
+        })
+    end
+end, {
+    clear = false
+})
+v893:AddTextBox("Image Size", function(p1088)
+    if (function(p1089)
+        return p1089:match("^%d+%.?%d* %d+%.?%d* %d+%.?%d*$") ~= nil
+    end)(p1088) then
+        local v1090, v1091, v1092 = p1088:match("(%d+%.?%d*) (%d+%.?%d*) (%d+%.?%d*)")
+        _G.ImageSize = Vector3.new(tonumber(v1090), tonumber(v1091), tonumber(v1092))
+    else
+        vu1:Notify({
+            Title = "ERROR",
+            Description = "That is not a valid number. Please enter numbers in the format (0 0 0) or (0.2 0.2 0.2)."
+        }, {
+            OutlineColor = Color3.fromRGB(200, 44, 44),
+            Time = 5,
+            Type = "image"
+        }, {
+            Image = "http://www.roblox.com/asset/?id=6023426923",
+            ImageColor = Color3.fromRGB(255, 84, 84)
+        })
+    end
+end, {
+    clear = false
+})
+v893:AddButton("LoadImage", Color3.new(0.8, 0.1, 0.1), function()
+    BetaInstantLoad1()
+end)
+local v1093 = v898:AddFolder("Semi Not UseFull", Color3.new(0.8, 0.4, 0.4))
+local v1094 = v898:AddFolder("Semi UseFull", Color3.new(0.8, 0.2, 0.2))
+v898:AddLabel("This is in beta and is just stuff i had..")
+v1093:AddLabel("Most of this will interfere with the rest of the script")
+v1094:AddLabel("Most of this should be supported to use in the script")
+v1093:AddButton("HighLight Player Blocks (May Break autobuild/game)", Color3.new(0.5, 0, 0), function()
+    applyTeamColorHighlights("Blocks")
+end)
+v1094:AddButton("Check Total Block Amounts", Color3.new(0.5, 0, 0), function()
+    CheckGameBlocks()
+end)
+v1094:AddButton("Infinite Yield (Admin Commands)", Color3.new(0.5, 0, 0), function()
+    if _G.IY_LOADED or (getgenv and getgenv().IY_LOADED) then
+        vu1:Notify({
+            Title = "Infinite Yield",
+            Description = "已經載入過了！無需重複載入"
+        }, { OutlineColor = Color3.fromRGB(0, 200, 0), Time = 4 })
+        return
+    end
+    
+    vu1:Notify({
+        Title = "Infinite Yield",
+        Description = "正在載入 Infinite Yield... 請稍候"
+    }, { OutlineColor = Color3.fromRGB(200, 44, 44), Time = 3 })
+    
+    local success, err = pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+    end)
+    
+    if success then
+        vu1:Notify({
+            Title = "Infinite Yield",
+            Description = "載入成功！輸入 ;cmds 查看指令列表"
+        }, { OutlineColor = Color3.fromRGB(0, 200, 0), Time = 5 })
+    else
+        vu1:Notify({
+            Title = "Infinite Yield 載入失敗",
+            Description = "錯誤: " .. tostring(err) .. " | 請確認執行器支援或網路連線"
+        }, { OutlineColor = Color3.fromRGB(255, 0, 0), Time = 6 })
+    end
+end)
+ClearPreview()
+vu1:Notify({
+    Title = "UI LOADED SUCCSESFULLY",
+    Description = "Enjoy!!!!!"
+}, {
+    OutlineColor = Color3.fromRGB(200, 44, 44),
+    Time = 5,
+    Type = "default"
+})
+v891:Show()
+v120:FormatWindows()
